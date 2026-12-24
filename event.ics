@@ -4,14 +4,14 @@ PRODID:-//FC5K//Nueve//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:nueve-2026@fc5k.org
-DTSTAMP:20261224T065648Z
-SEQUENCE:2
+DTSTAMP:20261224T070132Z
+SEQUENCE:3
 DTSTART:20261228T200000Z
 DTEND:20261228T220000Z
 SUMMARY:FC5K IX · Gathering and race
 LOCATION:238 S Kenmore Ave\, Elmhurst\, Illinois
-DESCRIPTION:Gather at 2 PM Central. Gun at 3 PM. Awards and party start
-  at 4 PM.
+DESCRIPTION:Gather at 2 PM Central. Gun at 3 PM. Just coming for the party?
+  Come around 3:30 PM. Pizza after the race. Awards at 4 PM.
 URL:https://partiful.com/e/zn0gHHD9T09G0XrouQB0
 END:VEVENT
 END:VCALENDAR
