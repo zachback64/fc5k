@@ -414,3 +414,13 @@ input[type=radio] { accent-color: var(--red); width: 18px; height: 18px; }
   .photos:has(button:nth-child(4)) button:nth-child(2) { grid-column: auto; }
   #view-legacy .photos:has(button:nth-child(4)) { height: 50dvh; max-height: 30rem; }
 }
+@media (max-width: 350px) {
+  .flyer .hero-actions { gap: .55rem; flex-wrap: nowrap; }
+  .flyer .button, .flyer .text-link { font-size: .74rem; padding-inline: .55rem; white-space: nowrap; }
+  .flyer .text-link { padding-inline: 0; }
+}
+@media (max-height: 500px) and (min-width: 640px) {
+  #view-legacy .weather { margin-top: .2rem; padding-top: .2rem; }
+  #view-legacy .source { margin-block: 0; }
+  #view-legacy .years { margin-block: .25rem; }
+}

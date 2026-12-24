@@ -135,7 +135,7 @@ def build_public(pub):
         body.append(f'<section id="y{y}"><h2>{y} · {esc(e["edition"])}</h2><dl>')
         for k, label in (("date", "When"), ("winner", "Icicle"), ("time", "Winning time"), ("temp", "3 pm temp"),
                          ("feels_like", "Felt like"), ("precipitation", "Rain and snow"),
-                         ("gun", "Gun"), ("went", "Ran / came"), ("course", "Course"), ("notes", "Notes")):
+                         ("gun", "Gun"), ("went", "Ran / came"), ("course", "Course"), ("caption", "Caption"), ("notes", "Notes")):
             if e.get(k) not in ("", None):
                 body.append(f"<dt>{label}</dt><dd>{esc(str(e[k]))}</dd>")
         body.append("</dl>")
