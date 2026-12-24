@@ -31,23 +31,24 @@
       <dl>
         <dt>Gather at 2</dt><dd>Hot chocolate and schnapps at my house.</dd>
         <dt>Gun at 3</dt><dd>Sharply. Be there for this part. It’s important.</dd>
-        <dt>Course</dt><dd>One loop, no doubling back: Glos Memorial Park, down the middle of Wilder Park, through the college, Wilder’s garden path, home. 4.9 km / 3 mi. No St. Charles crossing.</dd>
+        <dt>Course</dt><dd>One loop from the house and back. Elmwood Terrace, Wilder Park, around Elmhurst University and through Glos Memorial Park. 4.99 km / 3.10 mi mapped.</dd>
         <dt>After</dt><dd>Post race refreshment, award ceremony, party. Bring a change of clothes.</dd>
       </dl>
-      <div class="mapwrap">
+      <div class="mapwrap" id="course">
         <div id="map" class="map" aria-label="Course map"></div>
-        <div class="mapbar">
+        <div class="mapbar" style="flex-wrap:wrap">
           <button type="button" id="satBtn">Satellite</button>
           <button type="button" id="fullBtn">Full screen</button>
+          <button type="button" id="gpx" hidden>GPX ↓</button>
           <span id="mapnote"></span>
         </div>
       </div>
       <ol class="cues">
-        <li><b>Glos.</b> North on Kenmore, left on Marion, right on Arlington, left on Park Ave into Glos Memorial Park. Follow the path through and out the west side to York.</li>
-        <li><b>Wilder.</b> Cross York at Adelaide, west to Cottage Hill, into the top of Wilder Park. Take the main path down through the middle and out at Prospect.</li>
-        <li><b>College.</b> Cross Prospect, through Alumni Circle and the quad, down the west walkway, east along the bottom of campus back to Prospect at Church.</li>
-        <li><b>Garden.</b> Into Wilder’s southwest corner and along the garden path at the bottom of the park to Cottage Hill.</li>
-        <li><b>Home.</b> Church east, right on York, left on Adelia, left on Kenmore. Finish at the splat.</li>
+        <li><b>Elmwood.</b> Head south on Kenmore. Turn right on Adelia, then right on York. Go about 65 m north and cross York at Elmwood Terrace. Wait for a clear crossing.</li>
+        <li><b>Wilder.</b> Follow Elmwood west, turn right on Cottage Hill and cross Church by the greenhouse. Follow the east path, then turn left toward Wilder Mansion. Head north past the mansion and take the left fork toward Prospect. Turn left along Prospect to the southwest corner.</li>
+        <li><b>Around campus.</b> Cross Prospect and follow Elm Park west. Jog left on Hagans, then right to stay on Elm Park. Turn right on Grace, right on Alexander and left on Myrtle.</li>
+        <li><b>Glos.</b> Turn right on Park Avenue. Cross York, then turn right into Glos Memorial Park. Follow the curved path south to Marion.</li>
+        <li><b>Home.</b> Turn left on Marion, then right on Kenmore. Finish where you started.</li>
       </ol>
       <p>You don’t have to run the 5K to enjoy the FC5K. Come late, come for five minutes, come whenever your work schedule permits.</p>
     </section>
@@ -129,7 +130,39 @@
         }
         d += seg;
       }
-      document.getElementById('mapnote').textContent = c.km + ' km / ' + c.miles + ' mi';
+      document.getElementById('mapnote').textContent = c.km.toFixed(2) + ' km / ' + c.miles.toFixed(2) + ' mi';
+      var gpx = document.getElementById('gpx');
+      gpx.hidden = false;
+      gpx.onclick = function () {
+        var points = c.shape.map(function (p) { return '<trkpt lat="' + p[0] + '" lon="' + p[1] + '"/>'; });
+        var xml = '<gpx version="1.1" creator="FC5K" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>FC5K Elmwood 2026</name><trkseg>' + points.join('') + '</trkseg></trk></gpx>';
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([xml], { type: 'application/gpx+xml' }));
+        link.download = 'FC5K-Elmwood-2026.gpx';
+        link.click();
+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+      };
+      var arrows = L.layerGroup().addTo(map);
+      function drawArrows() {
+        arrows.clearLayers();
+        var gap = 45;
+        for (var j = 1; j < c.shape.length; j++) {
+          var from = map.latLngToLayerPoint(c.shape[j - 1]);
+          var delta = map.latLngToLayerPoint(c.shape[j]).subtract(from);
+          var length = Math.hypot(delta.x, delta.y);
+          while (gap < length) {
+            var pos = map.layerPointToLatLng(from.add(delta.multiplyBy(gap / length)));
+            var angle = Math.atan2(delta.y, delta.x);
+            var svg = '<svg width="18" height="18" style="transform:rotate(' + angle + 'rad)" aria-hidden="true"><path d="M6 4L12 9L6 14" fill="none" stroke="white" stroke-width="6"/><path d="M6 4L12 9L6 14" fill="none" stroke="#ff1e00" stroke-width="3"/></svg>';
+            L.marker(pos, { interactive: false, keyboard: false, zIndexOffset: -1000,
+              icon: L.divIcon({ className: 'direction', html: svg, iconSize: [18, 18] }) }).addTo(arrows);
+            gap += 90;
+          }
+          gap -= length;
+        }
+      }
+      map.on('zoomend', drawArrows);
+      drawArrows();
       var satBtn = document.getElementById('satBtn'), onSat = false;
       satBtn.onclick = function () {
         onSat = !onSat;

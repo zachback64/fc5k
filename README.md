@@ -12,7 +12,7 @@ Repo: [github.com/zachback64/fc5k](https://github.com/zachback64/fc5k)
 
 Public clubhouse site. Year eight was Ocho (2025). Next is Nueve: Saturday, December 26, 2026.
 
-Course: Glos Memorial Park → Wilder Park → Elmhurst University → Wilder’s garden path → home.
+The 2026 course follows Elmwood Terrace → Wilder Park (left fork) → Elmhurst University perimeter → Glos Memorial Park → home. The approved mapped line lives in `data/course.json` (4,988 m). The legacy routing script only rebuilds the green workshop option.
 Gather 2pm (hot chocolate and schnapps). Gun at 3.
 
 ## Local

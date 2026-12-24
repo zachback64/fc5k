@@ -84,7 +84,7 @@ CROSSINGS = {
 
 def build():
     sources=json.loads((ROOT/'docs/option-samples.json').read_text())
-    current=json.loads((ROOT/'data/course.json').read_text())
+    current=json.loads((ROOT/'docs/green-course.json').read_text())
     west=json.loads((ROOT/'docs/trail-drafts.json').read_text())['Prairie Path via Spring']
     home=current['shape'][0]
     extensions={}

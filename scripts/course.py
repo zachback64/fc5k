@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Route the FC5K course on real streets and park paths; write data/course.json.
+"""Route the legacy green workshop option on real streets and park paths; write docs/green-course.json.
 
 One loop, no doubling back: Kenmore -> Glos Memorial Park -> across York ->
 Wilder Park top to bottom on the main path -> the college quad -> Wilder's
@@ -75,5 +75,5 @@ if __name__ == "__main__":
     out = {"km": round(total, 2), "miles": round(total * 0.621371, 2), "start": START,
            "park": (41.89756, -87.94255), "legs": legs,
            "shape": [[round(a, 6), round(b, 6)] for a, b in shape]}
-    Path(__file__).resolve().parent.parent.joinpath("data", "course.json").write_text(json.dumps(out))
+    Path(__file__).resolve().parent.parent.joinpath("docs", "green-course.json").write_text(json.dumps(out))
     print(f"TOTAL {total:.2f} km ({total*0.621371:.2f} mi)")
