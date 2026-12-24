@@ -426,7 +426,8 @@ input[type=radio] { accent-color: var(--red); width: 18px; height: 18px; }
 }
 
 /* Brand bar and race page */
-.bar { width: min(100% - 2.5rem, 66rem); margin: clamp(.6rem, 2.6vh, 1.5rem) auto 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+/* Above the page: the headline's line box is taller than its letters and would cover the tabs. */
+.bar { position: relative; z-index: 2; width: min(100% - 2.5rem, 66rem); margin: clamp(.6rem, 2.6vh, 1.5rem) auto 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .bar .switcher { margin: 0; }
 .nine .brand { display: inline-flex; align-items: center; gap: .3rem; font: 2.1rem/1 Anton, Impact, sans-serif; letter-spacing: .01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .brand img { width: 1.45em; height: 1.45em; margin: -.2em 0 -.2em -.13em; }
@@ -487,4 +488,75 @@ input[type=radio] { accent-color: var(--red); width: 18px; height: 18px; }
   .nine .flyer { max-height: 62rem; }
   .invite-copy .when { font-size: clamp(1.3rem, 2.5vh, 1.7rem); }
   .invite-copy .schedule { font-size: clamp(1.45rem, 2.8vh, 1.9rem); }
+}
+
+/* FAQ, Legacy and Lore fill the page like Race does */
+.nine :is(#view-faq, #view-legacy) .sheet > h2 { font: 400 clamp(2.4rem, 8.5vh, 6.5rem)/1 Anton, Impact, sans-serif; letter-spacing: 0; text-transform: uppercase; color: #ff1e00; }
+.nine #view-faq { align-items: stretch; }
+.nine #view-faq .sheet { height: 100%; max-width: none; max-height: 62rem; display: flex; flex-direction: column; }
+.nine #view-faq h2 { margin-bottom: clamp(.4rem, 2vh, 1.5rem); }
+#view-faq details { flex: 1 0 auto; }
+#view-lore .photos, #view-legacy .photos { flex-grow: 1; }
+@media (max-width: 639px) {
+  .nine #view-legacy .sheet > h2 { font-size: min(9.9vw, 6.2vh); white-space: nowrap; }
+}
+@media (min-width: 640px) and (min-height: 501px) {
+  .nine :is(#view-legacy, #view-lore) .sheet { height: 100%; max-width: none; max-height: 62rem; }
+  #view-legacy .sheet > div:not(.years), #view-lore .sheet > div:first-of-type { flex: 1 1 0; }
+  .nine #view-legacy article { flex: 1 1 0; }
+  .nine #view-lore article { height: 100%; }
+  .nine :is(#view-legacy, #view-lore) .photos:is(*, :has(button:nth-child(4))) { height: 100%; max-height: none; }
+  .nine .photos button { flex: 1 1 0; min-height: 0; }
+  .nine .photos img { width: 100%; }
+  :is(#view-legacy, #view-lore) article { font-size: clamp(1rem, 2.35vh, 1.55rem); }
+  #view-legacy h3 { font-size: 1.55em; }
+  .nine #view-lore h2 { font-size: clamp(2.2rem, 7vh, 5rem); }
+}
+@media (min-width: 640px) and (min-height: 501px) and (orientation: landscape) {
+  .nine #view-legacy article, .nine #view-lore article { grid-template-columns: 1fr 1.6fr; }
+  #view-legacy .photos:has(button:nth-child(3)):not(:has(button:nth-child(4))) { display: grid; grid-template: minmax(0, 1.7fr) minmax(0, 1fr) / 1fr 1fr; }
+  #view-legacy .photos:has(button:nth-child(3)):not(:has(button:nth-child(4))) button:first-child { grid-column: span 2; }
+}
+@media (min-width: 640px) and (orientation: portrait) {
+  .nine :is(#view-legacy, #view-lore) article { display: flex; }
+  .nine :is(#view-legacy, #view-lore) .photos:is(*, :has(button:nth-child(4))) { flex: 1 1 0; height: auto; width: 100%; margin-bottom: 1.25rem; }
+  #view-legacy .weather { grid-template-columns: auto auto 1fr; }
+  #view-legacy .weather div:last-child { grid-column: auto; }
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .nine #view-faq .sheet { display: grid; grid-template: auto repeat(3, minmax(0, 1fr)) / 1fr 1fr; column-gap: clamp(2rem, 5vw, 5rem); }
+  #view-faq h2 { grid-column: 1 / -1; }
+  .nine #view-faq summary { cursor: default; font-size: clamp(1.3rem, 3.9vh, 2.5rem); letter-spacing: -.035em; line-height: 1.15; padding: clamp(.8rem, 2.6vh, 1.75rem) 0 clamp(.3rem, 1.2vh, .8rem); }
+  #view-faq summary::after { content: none; }
+  #view-faq details p { font-size: clamp(1rem, 2.5vh, 1.55rem); line-height: 1.45; max-width: 34em; }
+}
+.nine #view-legacy .photos button:nth-child(n+2) img { object-position: 50% 22%; }
+@media (min-height: 501px) {
+  .apocrypha b { display: block; font: 400 min(9.9vw, 8.5vh, 6.5rem)/1 Anton, Impact, sans-serif; text-transform: uppercase; color: #ff1e00; margin-bottom: .1em; }
+  .apocrypha br { display: none; }
+}
+@media (max-width: 639px) {
+  #view-faq summary { font-size: 1.12rem; }
+  .apocrypha b { font-size: min(9.9vw, 6.2vh); }
+}
+@media (min-width: 640px) and (max-width: 899px) and (min-height: 501px) {
+  .nine #view-faq summary { cursor: default; font-size: 1.7rem; letter-spacing: -.035em; padding: 1.1rem 0 .4rem; }
+  #view-faq summary::after { content: none; }
+  #view-faq details p { font-size: 1.15rem; }
+}
+@media (max-height: 500px) {
+  .nine :is(#view-faq, #view-legacy) .sheet > h2 { font-size: 1.7rem; margin-bottom: .2rem; }
+  #view-legacy .years { margin-block: .2rem; }
+}
+@media (min-width: 640px) and (min-height: 501px) and (orientation: portrait) {
+  .nine #view-legacy .sheet > h2 { font-size: min(9.9vw, 8.5vh); white-space: nowrap; }
+  :is(#view-legacy, #view-lore) article { font-size: 1.12rem; }
+  .nine #view-legacy .photos:has(button:nth-child(3)) { display: grid; grid-template: minmax(0, 1fr) minmax(0, 1fr) / 3.4fr 1fr 1fr; }
+  .nine #view-legacy .photos:has(button:nth-child(3)) button:first-child { grid-area: 1 / 1 / span 2 / 2; }
+  .nine #view-legacy .photos:has(button:nth-child(3)) button:nth-child(2),
+  .nine #view-legacy .photos:not(:has(button:nth-child(4))) button:nth-child(3) { grid-column: 2 / span 2; }
+}
+@media (min-width: 2000px) and (min-height: 1100px) {
+  .bar, .nine main { width: min(100% - 8rem, 108rem); }
+  .nine .flyer, .nine :is(#view-faq, #view-legacy, #view-lore) .sheet { max-height: 76rem; }
 }

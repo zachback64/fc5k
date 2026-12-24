@@ -6,7 +6,7 @@
   <title>FC5K IX · Freezing Cold 5K</title>
   <meta name="description" content="The Freezing Cold 5K. Elmhurst, IL. December 28.">
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body class="nine">
@@ -192,7 +192,7 @@
         <article>
           <div class="photos">
             <button type="button"><img src="photos/public/2025/4.jpg" style="object-position: 50% 58%" width="1500" height="1125" loading="lazy" alt="The 2025 group, with antlers"></button>
-            <button type="button"><img src="photos/public/2025/1.jpg" width="918" height="1500" loading="lazy" alt="The trophy on the CTA, 2025"></button>
+            <button type="button"><img src="photos/public/2025/1.jpg" style="object-position: 50% 78%" width="918" height="1500" loading="lazy" alt="The trophy on the CTA, 2025"></button>
             <button type="button"><img src="photos/public/2025/2.jpg" width="1125" height="1500" loading="lazy" alt="On the trail, 2025"></button>
             <button type="button"><img src="photos/public/2025/3.jpg" width="1125" height="1500" loading="lazy" alt="The winner, 2025"></button>
           </div>
@@ -476,6 +476,19 @@
       });
     }
     activate();
-  </script>
+  
+// Wide screens have room for every answer.
+const faqs = [...document.querySelectorAll('#view-faq details')], roomy = matchMedia('(min-width: 640px) and (min-height: 501px)');
+function layFaq() {
+  faqs.forEach((item, i) => {
+    if (roomy.matches) item.removeAttribute('name'); else { item.open = i === 0; item.setAttribute('name', 'faq'); }
+    if (roomy.matches) item.open = true;
+    item.firstElementChild.tabIndex = roomy.matches ? -1 : 0;
+  });
+}
+faqs.forEach(item => item.firstElementChild.addEventListener('click', event => { if (roomy.matches) event.preventDefault(); }));
+roomy.addEventListener('change', layFaq);
+layFaq();
+</script>
 </body>
 </html>
