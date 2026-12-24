@@ -6,10 +6,12 @@
   <title>FC5K IX · Freezing Cold 5K</title>
   <meta name="description" content="The Freezing Cold 5K. Elmhurst, IL. December 28.">
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body class="nine">
+  <header class="bar">
+  <a class="brand" href="#race"><img src="logo.svg" width="40" height="40" alt="">FC5K IX</a>
   <nav class="switcher" aria-label="FC5K"><div role="tablist" aria-label="Event sections">
     <button role="tab" id="tab-race" aria-controls="view-race" aria-selected="true" tabindex="0">Race</button>
     <button role="tab" id="tab-map" aria-controls="view-map" aria-selected="false" tabindex="-1">Map</button>
@@ -17,26 +19,27 @@
     <button role="tab" id="tab-legacy" aria-controls="view-legacy" aria-selected="false" tabindex="-1">Legacy</button>
     <button role="tab" id="tab-lore" aria-controls="view-lore" aria-selected="false" tabindex="-1">Lore</button>
   </div></nav>
+  </header>
   <main>
   <section id="view-race" role="tabpanel" aria-labelledby="tab-race">
-    <header class="flyer">
+    <div class="flyer">
     <img src="https://partiful.imgix.net/external/user/EdgNvv67DsVMA6gotAXcJPjFj4b2/JIehuGu3MUGw5dY2vCJxK?w=1000&amp;h=1414&amp;fit=clip" width="1000" height="1414" referrerpolicy="no-referrer" fetchpriority="high" alt="FC5K IX poster on a red M3">
     <div class="invite-copy">
-      <h1>Freezing Cold 5K</h1>
-      <p class="when">Monday, December 28, 2026<br>Elmhurst, Illinois</p>
+      <h1>Come FC5K <span>with us</span></h1>
+      <p class="when">The ninth annual Freezing Cold 5K.<br>Monday, December 28. Elmhurst, Illinois.</p>
       <dl class="schedule">
         <dt>2 pm</dt><dd>Hot chocolate and schnapps</dd>
         <dt>3 pm</dt><dd>5K. Outside, unfortunately.</dd>
         <dt>4 pm</dt><dd>Awards and party</dd>
       </dl>
-      <p>Run, walk, or just come over. Bring a friend.</p>
+      <p class="over">Run, walk, or just come over. Bring a friend.</p>
       <div class="hero-actions">
         <a class="button" href="https://partiful.com/e/zn0gHHD9T09G0XrouQB0">RSVP on Partiful</a>
         <a class="text-link" href="event.ics" download>Add to calendar</a>
         <a class="text-link" href="https://www.instagram.com/freezingcold5k/">Instagram</a>
       </div>
     </div>
-  </header>
+    </div>
   </section>
   <section id="view-map" role="tabpanel" aria-labelledby="tab-map" hidden>
       <div class="mapwrap">

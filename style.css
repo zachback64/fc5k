@@ -424,3 +424,67 @@ input[type=radio] { accent-color: var(--red); width: 18px; height: 18px; }
   #view-legacy .source { margin-block: 0; }
   #view-legacy .years { margin-block: .25rem; }
 }
+
+/* Brand bar and race page */
+.bar { width: min(100% - 2.5rem, 66rem); margin: clamp(.6rem, 2.6vh, 1.5rem) auto 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.bar .switcher { margin: 0; }
+.nine .brand { display: inline-flex; align-items: center; gap: .3rem; font: 2.1rem/1 Anton, Impact, sans-serif; letter-spacing: .01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand img { width: 1.45em; height: 1.45em; margin: -.2em 0 -.2em -.13em; }
+.nine #view-race { align-items: stretch; }
+.nine .flyer { max-width: none; height: 100%; max-height: 46rem; min-height: 0; margin: auto 0; display: grid; grid-template: minmax(0, 1fr) / auto minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: stretch; }
+.nine .flyer img { height: 100%; width: auto; max-height: none; max-width: 46vw; aspect-ratio: 1000 / 1414; object-fit: cover; border-radius: 12px; }
+.invite-copy { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+.nine .flyer h1 { font: 400 min(24cqw, 14.8vh)/.98 Anton, Impact, sans-serif; letter-spacing: 0; text-transform: uppercase; color: #ff1e00; margin: -.06em 0 0; }
+.flyer h1 span { display: block; }
+.nine .invite-copy > * { margin-block: 0; }
+.invite-copy .when { font-size: clamp(1rem, 2.6vh, 1.3rem); }
+.invite-copy .schedule { grid-template-columns: auto 1fr; gap: 0; font-size: clamp(1rem, 2.9vh, 1.45rem); }
+.invite-copy .schedule :is(dt, dd) { padding: clamp(.3rem, 1.5vh, .8rem) 0; border-top: 1px solid #74353e; }
+.invite-copy .schedule dt { padding-right: 1.75rem; font-size: inherit; }
+.nine .invite-copy .hero-actions { flex-wrap: nowrap; }
+.nine .invite-copy .button { flex: 1; min-height: 56px; font-size: 1.1rem; white-space: nowrap; }
+.nine .invite-copy .text-link { white-space: nowrap; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .bar { width: calc(100% - 2rem); flex-direction: column; align-items: stretch; gap: .5rem; }
+  .bar .switcher { width: 100%; }
+  .nine .brand { font-size: 1.9rem; }
+  .nine .flyer { display: flex; flex-direction: column; gap: clamp(.6rem, 2vh, 1.1rem); }
+  .nine .flyer img { flex: 1 1 0; min-height: 0; height: auto; width: 100%; max-width: none; aspect-ratio: auto; object-position: 50% 8%; }
+  .invite-copy { gap: clamp(.45rem, 1.5vh, .9rem); }
+  .nine .flyer h1 { font-size: min(11.9vw, 5rem); white-space: nowrap; }
+  .flyer h1 span { display: inline; }
+  .invite-copy .when, .invite-copy .schedule { font-size: 1rem; }
+  .nine .invite-copy .hero-actions { flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+  .nine .invite-copy .button { flex: 1 0 100%; min-height: 50px; }
+}
+@media (max-height: 620px) and (orientation: portrait) {
+  .nine .brand { font-size: 1.35rem; }
+  .bar { margin-top: .4rem; gap: .3rem; }
+  .bar .switcher button { padding-block: .4rem; }
+  .nine .flyer .over { display: none; }
+  .nine .invite-copy .button { min-height: 42px; }
+  .invite-copy .when, .invite-copy .schedule { font-size: .9rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .bar { margin-top: .35rem; width: calc(100% - 2rem); }
+  .nine .brand { font-size: 1.5rem; }
+  .bar .switcher { width: auto; }
+  .bar .switcher button { padding-inline: .9rem; }
+  .nine .flyer h1 { font-size: min(7.6vw, 17vh); white-space: nowrap; }
+  .flyer h1 span { display: inline; }
+  .nine .invite-copy .button { min-height: 40px; font-size: .95rem; }
+  .nine .flyer { gap: 1.25rem; }
+}
+@media (min-width: 701px) and (orientation: portrait) {
+  .nine .flyer { height: auto; max-height: none; align-items: center; }
+  .nine .flyer img { height: auto; width: 44vw; }
+  .invite-copy { gap: 1.25rem; }
+  .nine .invite-copy .hero-actions { flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
+  .nine .invite-copy .button { flex: 1 0 100%; }
+}
+@media (min-width: 1400px) and (min-height: 850px) {
+  .bar, .nine main { width: min(100% - 5rem, 86rem); }
+  .nine .flyer { max-height: 62rem; }
+  .invite-copy .when { font-size: clamp(1.3rem, 2.5vh, 1.7rem); }
+  .invite-copy .schedule { font-size: clamp(1.45rem, 2.8vh, 1.9rem); }
+}
