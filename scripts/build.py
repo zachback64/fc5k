@@ -133,7 +133,8 @@ def build_public(pub):
     for e in reversed(pub["editions"]):
         y = str(e["year"])
         body.append(f'<section id="y{y}"><h2>{y} · {esc(e["edition"])}</h2><dl>')
-        for k, label in (("date", "When"), ("winner", "Icicle"), ("time", "Winning time"), ("temp", "Temp"),
+        for k, label in (("date", "When"), ("winner", "Icicle"), ("time", "Winning time"), ("temp", "3 pm temp"),
+                         ("feels_like", "Felt like"), ("precipitation", "Rain and snow"),
                          ("gun", "Gun"), ("went", "Ran / came"), ("course", "Course"), ("notes", "Notes")):
             if e.get(k) not in ("", None):
                 body.append(f"<dt>{label}</dt><dd>{esc(str(e[k]))}</dd>")

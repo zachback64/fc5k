@@ -259,6 +259,14 @@ input[type=radio] { accent-color: var(--red); width: 18px; height: 18px; }
 .nine .leaflet-container { color: #23181b; }
 .directions { justify-content: space-between; min-height: 7rem; font-size: .95rem; }
 .directions div { flex: 1; }
+.weather { display: grid; grid-template-columns: auto auto 1fr; gap: 0 1.75rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #74353e; }
+.weather dt { font-size: .85rem; text-transform: none; letter-spacing: 0; margin: 0; }
+.weather dd { font-variant-numeric: tabular-nums; }
+.story .pager { margin-top: 1rem; }
+.nine .km.start { background: var(--ink); color: var(--bg); border-radius: 13px; }
+.source { font-size: .85rem; }
+.apocrypha { margin: 0 0 1.75rem; padding-bottom: 1rem; border-bottom: 1px solid #74353e; }
+.story article .record { margin-top: .6rem; }
 @media (max-width: 700px) {
   .nine main { width: calc(100% - 2rem); }
   .switcher { width: min(96%, 26rem); }
@@ -281,6 +289,8 @@ input[type=radio] { accent-color: var(--red); width: 18px; height: 18px; }
   .sheet h2 { margin-bottom: .7rem; }
   .years { margin: .8rem 0; }
   .story article { min-height: 0; }
+  .apocrypha { margin-bottom: .8rem; padding-bottom: .6rem; }
+  .weather { margin-top: .6rem; padding-top: .6rem; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .switcher { margin-top: 4px; }
@@ -298,9 +308,7 @@ input[type=radio] { accent-color: var(--red); width: 18px; height: 18px; }
   .directions div { grid-row: 1; grid-column: span 2; }
   .directions button { width: 44px; }
 }
-.little-house { display: block; width: 8rem; }
 @media (max-height: 620px) {
-  .little-house { display: none; }
   .questions summary { padding-block: .44rem; }
   .questions p { margin-bottom: .45rem; }
   .switcher { margin-top: .45rem; }
@@ -312,3 +320,22 @@ input[type=radio] { accent-color: var(--red); width: 18px; height: 18px; }
 @media (max-height: 425px) {
   .questions summary { padding-block: .21rem; }
 }
+@media (max-height: 620px) {
+  .sheet h2 { font-size: 1.6rem; margin-bottom: .4rem; }
+  .sheet h3 { font-size: 1.25rem; }
+  #view-legacy { font-size: .84rem; line-height: 1.4; }
+  #view-legacy p { margin-block: .3rem; }
+  #view-legacy article { min-height: 0; }
+  .years { margin-block: .5rem; }
+  .years button { padding-block: .35rem; }
+  .weather { margin-top: .4rem; padding-top: .4rem; column-gap: 1.1rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .years { grid-template-columns: repeat(8,1fr); margin-block: .3rem; }
+  .sheet { max-width: 42rem; }
+  .apocrypha { margin-bottom: .4rem; padding-bottom: .3rem; }
+  .apocrypha br { display: none; }
+  .story article p, .story article .record { margin-block: .35rem; }
+  .story h2 { font-size: 1.6rem; }
+}
+@media (max-height: 500px) { .story .pager { margin-top: .3rem; } }
