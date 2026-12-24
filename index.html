@@ -6,11 +6,20 @@
   <title>FC5K IX · Freezing Cold 5K</title>
   <meta name="description" content="The Freezing Cold 5K. Elmhurst, IL. December 28.">
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body class="nine">
-  <header class="flyer">
+  <nav class="switcher" aria-label="FC5K"><div role="tablist" aria-label="Event sections">
+    <button role="tab" id="tab-landing" aria-controls="view-landing" aria-selected="true" tabindex="0">Landing</button>
+    <button role="tab" id="tab-map" aria-controls="view-map" aria-selected="false" tabindex="-1">Map</button>
+    <button role="tab" id="tab-faq" aria-controls="view-faq" aria-selected="false" tabindex="-1">FAQ</button>
+    <button role="tab" id="tab-legacy" aria-controls="view-legacy" aria-selected="false" tabindex="-1">Legacy</button>
+    <button role="tab" id="tab-lore" aria-controls="view-lore" aria-selected="false" tabindex="-1">Lore</button>
+  </div></nav>
+  <main>
+  <section id="view-landing" role="tabpanel" aria-labelledby="tab-landing">
+    <header class="flyer">
     <img src="https://partiful.imgix.net/external/user/EdgNvv67DsVMA6gotAXcJPjFj4b2/JIehuGu3MUGw5dY2vCJxK?w=1000&amp;h=1414&amp;fit=clip" width="1000" height="1414" referrerpolicy="no-referrer" fetchpriority="high" alt="FC5K IX poster on a red M3">
     <div class="invite-copy">
       <h1>Freezing Cold 5K</h1>
@@ -27,11 +36,8 @@
       </div>
     </div>
   </header>
-
-  <main>
-    <section id="course">
-      <h2>Course</h2>
-      <p>One loop from the house through Wilder Park, around campus and back through Glos.</p>
+  </section>
+  <section id="view-map" role="tabpanel" aria-labelledby="tab-map" hidden>
       <div class="mapwrap">
         <div id="map" class="map" aria-label="Course map"></div>
         <div class="mapbar" style="flex-wrap:wrap">
@@ -41,115 +47,279 @@
           <span id="mapnote"></span>
         </div>
       </div>
-      <details>
-        <summary>Turn-by-turn directions</summary>
-        <ol class="cues">
-          <li><b>Elmwood.</b> Head south on Kenmore. Turn right on Adelia, then right on York. Go about 65 m north and cross York at Elmwood Terrace. Wait for a clear crossing.</li>
-          <li><b>Wilder.</b> Follow Elmwood west, turn right on Cottage Hill and cross Church by the greenhouse. Follow the east path, then turn left toward Wilder Mansion. Head north past the mansion and take the left fork toward Prospect. Turn left along Prospect to the southwest corner.</li>
-          <li><b>Around campus.</b> Cross Prospect and follow Elm Park west. Jog left on Hagans, then right to stay on Elm Park. Turn right on Grace, right on Alexander and left on Myrtle.</li>
-          <li><b>Glos.</b> Turn right on Park Avenue. Cross York, then turn right into Glos Memorial Park. Follow the curved path south to Marion.</li>
-          <li><b>Home.</b> Turn left on Marion, then right on Kenmore. Finish where you started.</li>
-        </ol>
-      </details>
-    </section>
-    <section>
-      <h2>Awards</h2>
-      <p>First place gets the Frozen Icicle of Glory. We also recognize last place, most and least clothed, and candy cane collectors.</p>
-      <details>
-        <summary>Past winners</summary>
-        <table>
-          <thead><tr><th>Year</th><th></th><th>Icicle</th><th></th></tr></thead>
-          <tbody>
-            <tr><td>2018</td><td>I</td><td class="icicle">Zach</td><td>rain, 4:30 start, flashlights</td></tr>
-            <tr><td>2019</td><td>II</td><td class="icicle">Kayla</td><td></td></tr>
-            <tr><td>2020</td><td>III</td><td class="icicle">Adam</td><td>26°</td></tr>
-            <tr><td>2021</td><td>IV</td><td class="icicle">Zach</td><td></td></tr>
-            <tr><td>2022</td><td>V</td><td class="icicle">Adam</td><td>first shirts</td></tr>
-            <tr><td>2023</td><td>VI</td><td class="icicle">Zach</td><td>23:30, 39°</td></tr>
-            <tr><td>2024</td><td>VII</td><td class="icicle">Adam</td><td></td></tr>
-            <tr><td>2025</td><td>Ocho</td><td class="icicle">Adam</td><td>42°</td></tr>
-          </tbody>
-        </table>
-      </details>
-      <p><a href="history.html">Race history since 2018</a></p>
-    </section>
+
+    <div class="pager directions" aria-label="Route directions">
+      <button type="button" aria-label="Previous direction">←</button>
+      <div aria-live="polite">
+        <p><b>Elmwood loop.</b> Start and finish on Kenmore. Use the arrows for directions.</p>
+        <p hidden><b>Elmwood.</b> Head south on Kenmore. Turn right on Adelia, then right on York. Go about 65 m north and cross York at Elmwood Terrace. Wait for a clear crossing.</p>
+        <p hidden><b>Wilder.</b> Follow Elmwood west, turn right on Cottage Hill and cross Church by the greenhouse. Follow the east path, then turn left toward Wilder Mansion. Head north past the mansion and take the left fork toward Prospect. Turn left along Prospect to the southwest corner.</p>
+        <p hidden><b>Around campus.</b> Cross Prospect and follow Elm Park west. Jog left on Hagans, then right to stay on Elm Park. Turn right on Grace, right on Alexander and left on Myrtle.</p>
+        <p hidden><b>Glos.</b> Turn right on Park Avenue. Cross York, then turn right into Glos Memorial Park. Follow the curved path south to Marion.</p>
+        <p hidden><b>Home.</b> Turn left on Marion, then right on Kenmore. Finish where you started.</p>
+      </div>
+      <button type="button" aria-label="Next direction">→</button>
+    </div>
+  </section>
+  <section id="view-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+    <div class="sheet questions">
+      <h2>FAQ</h2>
+      <details name="faq" open><summary>Do I have to run?</summary><p>No. You can walk. You can also stay at the house and report that the leaders have gone out too fast.</p></details>
+      <details name="faq"><summary>Where and when?</summary><p>Monday, December 28 in Elmhurst. Meet at 2 pm, run at 3, party at 4. The address is on the <a href="https://partiful.com/e/zn0gHHD9T09G0XrouQB0">Partiful invite</a>.</p></details>
+      <details name="faq"><summary>Can I bring someone?</summary><p>Yes. Include them in your RSVP so we know how much hot chocolate to make.</p></details>
+      <details name="faq"><summary>What should I bring?</summary><p>Warm layers and a change of clothes for after the race.</p></details>
+      <details name="faq"><summary>What can I win?</summary><p>First place gets the Frozen Icicle of Glory. We also recognize last place, most and least clothed, and candy cane collectors.</p></details>
+      <details name="faq"><summary>Is it exactly 5K?</summary><p>The map says 4,988 meters. The other twelve are in <a href="#lore">Lore</a>.</p></details>
+    </div>
+  </section>
+  <section id="view-legacy" role="tabpanel" aria-labelledby="tab-legacy" hidden>
+    <div class="sheet">
+      <h2>Frozen Icicle of Glory</h2>
+      <p class="muted">Adam 4 · Zach 3 · Kayla 1</p>
+      <div class="years" aria-label="Race year">
+        <button aria-pressed="false">2018</button>
+        <button aria-pressed="false">2019</button>
+        <button aria-pressed="false">2020</button>
+        <button aria-pressed="false">2021</button>
+        <button aria-pressed="false">2022</button>
+        <button aria-pressed="false">2023</button>
+        <button aria-pressed="false">2024</button>
+        <button aria-pressed="true">2025</button>
+      </div>
+      <div aria-live="polite">
+        <article hidden>
+          <h3>Uno / Zach</h3>
+          <p>Thursday, December 27, 2018</p>
+          <p>Zach’s to Butterfield Park to Adam’s. 3.3 miles. Rain or shine. Trophies for first, last, most clothed, least clothed, and Candy Cane Collectors. Finished at a hot tub.</p>
+        </article>
+        <article hidden>
+          <h3>Dos / Kayla</h3>
+          <p>Sunday, December 22, 2019</p>
+          <p>Zach’s to Butterfield Park to Adam’s. Hot tub confirmed to be hot.</p>
+        </article>
+        <article hidden>
+          <h3>Tres / Adam</h3>
+          <p>Saturday, December 26, 2020 · 26°F</p>
+          <p>Adam’s to Butterfield Park to Zach’s. Reversed for fire pit logistics. Outdoors, distanced, masked. Masks turn out to be convenient below freezing.</p>
+        </article>
+        <article hidden>
+          <h3>Cuatro / Zach</h3>
+          <p>Sunday, December 26, 2021</p>
+          <p>Adam’s to Butterfield Park to Zach’s. Hot tub afterwards. Bring a bathing suit.</p>
+        </article>
+        <article hidden>
+          <h3>Cinco / Adam</h3>
+          <p>Monday, December 26, 2022</p>
+          <p>Zach’s to Butterfield Park and back. The FC5K V long sleeve was our first shirt. First year on Partiful.</p>
+        </article>
+        <article hidden>
+          <h3>Seis / Zach</h3>
+          <p>Friday, December 29, 2023 · 39°F · 23:30</p>
+          <p>Zach’s to Butterfield Park and back. Hot tub fully operational.</p>
+        </article>
+        <article hidden>
+          <h3>Siete / Adam</h3>
+          <p>Thursday, December 26, 2024</p>
+          <p>Snacks and hot chocolate at 3. Pizza after.</p>
+        </article>
+        <article>
+          <h3>Ocho / Adam</h3>
+          <p>Friday, December 26, 2025 · 42°F</p>
+          <p>Zach’s to Jack’s to Kayla’s and back. The trophy arrived by CTA.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="view-lore" role="tabpanel" aria-labelledby="tab-lore" hidden>
+    <div class="sheet story">
+      <svg class="little-house" aria-hidden="true" viewBox="0 0 78 29" shape-rendering="crispEdges">
+        <path fill="#ffb7ad" d="M0 26h78v1H0zM28 9h2V7h2V5h2V3h2V1h4v2h2v2h2v2h2v2h2v2H28zM44 3h3v6h-3z"/>
+        <path fill="#9e3646" d="M30 11h16v15H30zM22 18h8v8h-8zM46 18h8v8h-8z"/>
+        <path fill="#ffc6ba" d="M20 16h10v2H20zM46 16h10v2H46zM6 24h11v2H6zM62 24h9v2h-9z"/>
+        <path fill="#fff6cb" d="M37 6h2v3h-2zM32 13h3v3h-3zM41 13h3v3h-3zM24 20h3v3h-3zM49 20h3v3h-3zM32 20h3v3h-3zM41 20h3v3h-3zM9 8h1v1H9zM17 12h1v1h-1zM60 5h1v1h-1zM68 14h1v1h-1z"/>
+        <path fill="#20070c" d="M36 19h4v7h-4z"/>
+      </svg>
+      <div aria-live="polite">
+        <article>
+          <p class="muted">The unofficial history · 1 of 5</p>
+          <h2>The missing twelve</h2>
+          <p>In 2018, seven runners left the house with flashlights. Eight beams came back.</p><p>The eighth was about six inches off the ground and kept going around the block until February.</p>
+        </article>
+        <article hidden>
+          <p class="muted">The unofficial history · 2 of 5</p>
+          <h2>The survey</h2>
+          <p>A man from the county came out to measure the course. He got 4,988 meters. He measured it backwards and got 5,012.</p><p>He put both numbers on the form. The form is now twelve meters long.</p>
+        </article>
+        <article hidden>
+          <p class="muted">The unofficial history · 3 of 5</p>
+          <h2>The left fork</h2>
+          <p>There are two paths past Wilder Mansion. Take the left one.</p><p>The right one also gets you home, but it’s 2019 and you have to help get the hot tub down the basement stairs again.</p>
+        </article>
+        <article hidden>
+          <p class="muted">The unofficial history · 4 of 5</p>
+          <h2>Exact change</h2>
+          <p>In 2025 the trophy arrived by CTA. It had a transfer tucked under its base.</p><p>The origin was Elmhurst. The destination was Elmhurst. The fare was twelve meters of residential street.</p>
+        </article>
+        <article hidden>
+          <p class="muted">The unofficial history · 5 of 5</p>
+          <h2>The appeal</h2>
+          <p>We asked for the twelve meters back. On Tuesday a little red car pulled up and a man in running shorts rolled a section of Kenmore onto the lawn.</p><p>It has a crosswalk, a working hydrant and one very small house. At 2 pm on December 28, seven people inside it will switch on their flashlights.</p>
+        </article>
+      </div>
+      <div class="pager">
+        <button aria-label="Previous chapter">←</button>
+        <button aria-label="Next chapter">→</button>
+      </div>
+    </div>
+  </section>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script>
-    fetch('data/course.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
-      var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap', referrerPolicy: 'strict-origin-when-cross-origin' });
-      var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' });
-      var map = L.map('map', { layers: [osm], zoomSnap: 0.25, scrollWheelZoom: false });
-      var casing = L.polyline(c.shape, { color: '#fff', weight: 9, opacity: 0.9, lineJoin: 'round' }).addTo(map);
-      var line = L.polyline(c.shape, { color: '#ff1e00', weight: 5, opacity: 1, lineJoin: 'round' }).addTo(map);
-      map.fitBounds(line.getBounds(), { padding: [24, 24] });
-      L.marker(c.start, { icon: L.icon({ iconUrl: 'logo.svg', iconSize: [34, 34], iconAnchor: [17, 17] }), title: 'Start / finish' }).addTo(map).bindPopup('Start and finish. 238 S Kenmore.');
-      
-      // km markers
-      var d = 0, next = 1, R = 6371000;
-      for (var i = 1; i < c.shape.length; i++) {
-        var a = c.shape[i - 1], b = c.shape[i];
-        var dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
-        var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-        var seg = 2 * R * Math.asin(Math.sqrt(h));
-        if (d + seg >= next * 1000 && next <= 4) {
-          var t = (next * 1000 - d) / seg;
-          L.marker([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], { icon: L.divIcon({ className: 'km', html: next + 'K', iconSize: [26, 26] }), interactive: false }).addTo(map);
-          next++;
-        }
-        d += seg;
+    const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+    let fitCourse;
+    function activate() {
+      const hash = location.hash.slice(1);
+      const key = hash === 'course' ? 'map' : hash;
+      const current = tabs.find(t => t.id === 'tab-' + key) || tabs[0];
+      for (const tab of tabs) {
+        const active = tab === current;
+        tab.tabIndex = active ? 0 : -1;
+        tab.setAttribute('aria-selected', active);
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
       }
-      document.getElementById('mapnote').textContent = c.km.toFixed(2) + ' km / ' + c.miles.toFixed(2) + ' mi';
-      var gpx = document.getElementById('gpx');
-      gpx.hidden = false;
-      gpx.onclick = function () {
-        var points = c.shape.map(function (p) { return '<trkpt lat="' + p[0] + '" lon="' + p[1] + '"/>'; });
-        var xml = '<gpx version="1.1" creator="FC5K" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>FC5K Elmwood 2026</name><trkseg>' + points.join('') + '</trkseg></trk></gpx>';
-        var link = document.createElement('a');
-        link.href = URL.createObjectURL(new Blob([xml], { type: 'application/gpx+xml' }));
-        link.download = 'FC5K-Elmwood-2026.gpx';
-        link.click();
-        setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+      if (key !== 'map' && document.body.classList.contains('noscroll')) {
+        document.getElementById('fullBtn').click();
+      }
+      if (key === 'map') {
+        if (fitCourse) fitCourse();
+        else loadCourse();
+      }
+    }
+    tabs.forEach((tab, i) => {
+      tab.onclick = () => {
+        history.pushState(null, '', '#' + tab.id.slice(4));
+        activate();
       };
-      var arrows = L.layerGroup().addTo(map);
-      function drawArrows() {
-        arrows.clearLayers();
-        var gap = 45;
-        for (var j = 1; j < c.shape.length; j++) {
-          var from = map.latLngToLayerPoint(c.shape[j - 1]);
-          var delta = map.latLngToLayerPoint(c.shape[j]).subtract(from);
-          var length = Math.hypot(delta.x, delta.y);
-          while (gap < length) {
-            var pos = map.layerPointToLatLng(from.add(delta.multiplyBy(gap / length)));
-            var angle = Math.atan2(delta.y, delta.x);
-            var svg = '<svg width="18" height="18" style="transform:rotate(' + angle + 'rad)" aria-hidden="true"><path d="M6 4L12 9L6 14" fill="none" stroke="white" stroke-width="6"/><path d="M6 4L12 9L6 14" fill="none" stroke="#ff1e00" stroke-width="3"/></svg>';
-            L.marker(pos, { interactive: false, keyboard: false, zIndexOffset: -1000,
-              icon: L.divIcon({ className: 'direction', html: svg, iconSize: [18, 18] }) }).addTo(arrows);
-            gap += 90;
-          }
-          gap -= length;
-        }
-      }
-      map.on('zoomend', drawArrows);
-      drawArrows();
-      var satBtn = document.getElementById('satBtn'), onSat = false;
-      satBtn.onclick = function () {
-        onSat = !onSat;
-        if (onSat) { map.removeLayer(osm); sat.addTo(map); satBtn.textContent = 'Map'; }
-        else { map.removeLayer(sat); osm.addTo(map); satBtn.textContent = 'Satellite'; }
-        casing.bringToFront(); line.bringToFront();
+      tab.onkeydown = event => {
+        const moves = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1};
+        if (!(event.key in moves)) return;
+        event.preventDefault();
+        const target = tabs[(moves[event.key] + tabs.length) % tabs.length];
+        target.focus();
+        target.click();
       };
-      var fullBtn = document.getElementById('fullBtn'), wrap = document.querySelector('.mapwrap');
-      function setFull(on) {
-        wrap.classList.toggle('full', on);
-        document.body.classList.toggle('noscroll', on);
-        fullBtn.textContent = on ? 'Close' : 'Full screen';
-                setTimeout(function () { map.invalidateSize(); map.fitBounds(line.getBounds(), { padding: [24, 24] }); }, 50);
-      }
-      fullBtn.onclick = function () { setFull(!wrap.classList.contains('full')); };
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('full')) setFull(false); });
     });
+    window.addEventListener('hashchange', activate);
+    const years = document.querySelectorAll('.years button');
+    const records = document.querySelectorAll('#view-legacy article');
+    years.forEach((button, i) => button.onclick = () => {
+      years.forEach((year, j) => {
+        year.setAttribute('aria-pressed', i === j);
+        records[j].hidden = i !== j;
+      });
+    });
+    function paginate(selector, pages) {
+      let index = 0;
+      const entries = document.querySelectorAll(pages);
+      document.querySelectorAll(selector + ' button').forEach((button, i) => {
+        button.onclick = () => {
+          index = (index + (i ? 1 : -1) + entries.length) % entries.length;
+          entries.forEach((entry, j) => entry.hidden = j !== index);
+        };
+      });
+    }
+    paginate('.story .pager', '.story article');
+    paginate('.directions', '.directions p');
+    let loading = false;
+    function loadCourse() {
+      if (loading) return;
+      loading = true;
+      fetch('data/course.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
+        var streets = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Streets &copy; Esri' });
+        var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' });
+        var map = L.map('map', { layers: [streets], zoomSnap: 0.25, scrollWheelZoom: false });
+        var casing = L.polyline(c.shape, { color: '#fff', weight: 9, opacity: 0.9, lineJoin: 'round' }).addTo(map);
+        var line = L.polyline(c.shape, { color: '#ff1e00', weight: 5, opacity: 1, lineJoin: 'round' }).addTo(map);
+        fitCourse = () => {
+          map.invalidateSize();
+          map.fitBounds(line.getBounds(), { padding: [24, 24] });
+        };
+        fitCourse();
+        new ResizeObserver(() => {
+          if (!document.getElementById('view-map').hidden) fitCourse();
+        }).observe(map.getContainer());
+        L.marker(c.start, { icon: L.icon({ iconUrl: 'logo.svg', iconSize: [34, 34], iconAnchor: [17, 17] }), title: 'Start / finish' }).addTo(map).bindPopup('Start and finish. 238 S Kenmore.');
+
+        // km markers
+        var d = 0, next = 1, R = 6371000;
+        for (var i = 1; i < c.shape.length; i++) {
+          var a = c.shape[i - 1], b = c.shape[i];
+          var dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
+          var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+          var seg = 2 * R * Math.asin(Math.sqrt(h));
+          if (d + seg >= next * 1000 && next <= 4) {
+            var t = (next * 1000 - d) / seg;
+            L.marker([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], { icon: L.divIcon({ className: 'km', html: next + 'K', iconSize: [26, 26] }), interactive: false }).addTo(map);
+            next++;
+          }
+          d += seg;
+        }
+        document.getElementById('mapnote').textContent = c.km.toFixed(2) + ' km / ' + c.miles.toFixed(2) + ' mi';
+        var gpx = document.getElementById('gpx');
+        gpx.hidden = false;
+        gpx.onclick = function () {
+          var points = c.shape.map(function (p) { return '<trkpt lat="' + p[0] + '" lon="' + p[1] + '"/>'; });
+          var xml = '<gpx version="1.1" creator="FC5K" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>FC5K Elmwood 2026</name><trkseg>' + points.join('') + '</trkseg></trk></gpx>';
+          var link = document.createElement('a');
+          link.href = URL.createObjectURL(new Blob([xml], { type: 'application/gpx+xml' }));
+          link.download = 'FC5K-Elmwood-2026.gpx';
+          link.click();
+          setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+        };
+        var arrows = L.layerGroup().addTo(map);
+        function drawArrows() {
+          arrows.clearLayers();
+          var gap = 45;
+          for (var j = 1; j < c.shape.length; j++) {
+            var from = map.latLngToLayerPoint(c.shape[j - 1]);
+            var delta = map.latLngToLayerPoint(c.shape[j]).subtract(from);
+            var length = Math.hypot(delta.x, delta.y);
+            while (gap < length) {
+              var pos = map.layerPointToLatLng(from.add(delta.multiplyBy(gap / length)));
+              var angle = Math.atan2(delta.y, delta.x);
+              var svg = '<svg width="18" height="18" style="transform:rotate(' + angle + 'rad)" aria-hidden="true"><path d="M6 4L12 9L6 14" fill="none" stroke="white" stroke-width="6"/><path d="M6 4L12 9L6 14" fill="none" stroke="#ff1e00" stroke-width="3"/></svg>';
+              L.marker(pos, { interactive: false, keyboard: false, zIndexOffset: -1000,
+                icon: L.divIcon({ className: 'direction', html: svg, iconSize: [18, 18] }) }).addTo(arrows);
+              gap += 90;
+            }
+            gap -= length;
+          }
+        }
+        map.on('zoomend', drawArrows);
+        drawArrows();
+        var satBtn = document.getElementById('satBtn'), onSat = false;
+        satBtn.onclick = function () {
+          onSat = !onSat;
+          if (onSat) { map.removeLayer(streets); sat.addTo(map); satBtn.textContent = 'Map'; }
+          else { map.removeLayer(sat); streets.addTo(map); satBtn.textContent = 'Satellite'; }
+          casing.bringToFront(); line.bringToFront();
+        };
+        var fullBtn = document.getElementById('fullBtn'), wrap = document.querySelector('.mapwrap');
+        function setFull(on) {
+          wrap.classList.toggle('full', on);
+          document.body.classList.toggle('noscroll', on);
+          fullBtn.textContent = on ? 'Close' : 'Full screen';
+          fitCourse();
+        }
+        fullBtn.onclick = function () { setFull(!wrap.classList.contains('full')); };
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('full')) setFull(false); });
+      }).catch(() => {
+        loading = false;
+        document.getElementById('mapnote').textContent = 'Map unavailable. Try again.';
+      });
+    }
+    activate();
   </script>
 </body>
 </html>
