@@ -20,7 +20,7 @@ function node(tag, text, className) {
 function showShare(url, name) {
   document.querySelector('#share').hidden = false;
   document.querySelector('#share-hint').textContent = `Invitation for ${name}`;
-  document.querySelector('#invite-message').value = `Hey ${name}! Come FC5K with us. December 26 in Elmhurst. Hot chocolate at 2, gun at 3, party after. Run, walk, or just hang. RSVP here: ${url}`;
+  document.querySelector('#invite-message').value = `Hey ${name}! Come FC5K with us. December 28 in Elmhurst. Hot chocolate at 2, gun at 3, party after. Run, walk, or just hang. RSVP here: ${url}`;
 }
 function render() {
   const stats = document.querySelector('#stats');

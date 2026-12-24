@@ -196,3 +196,63 @@ input[type=radio] { accent-color: var(--red); width: 18px; height: 18px; }
 .merch-table-wrap { overflow-x:auto; }
 .merch-table { width:100%; border-collapse:collapse; text-align:left; font-size:.85rem; }
 .merch-table th,.merch-table td { padding:.75rem; border-bottom:1px solid #ddd; vertical-align:top; }
+
+/* IX · Partiful flyer */
+.nine {
+  --red: #ffacaa;
+  --ink: #fff4eb;
+  --mute: #e6aaa8;
+  --bg: #300810;
+  background: radial-gradient(ellipse at 25% 12rem, #761124, transparent 46rem), var(--bg);
+}
+.nine .topnav, .flyer { max-width: 69rem; margin: auto; padding-inline: 2rem; }
+.nine .topnav { border: 0; gap: 1.6rem; }
+.nine .topnav a { color: var(--ink); font-weight: 600; }
+.nine .topnav a:hover, .nine .text-link:hover { text-decoration: underline; }
+.nine .wordmark { margin-right: auto; font: 400 2rem Anton, Impact, sans-serif; }
+.flyer {
+  display: grid; grid-template-columns: .93fr 1.07fr; align-items: center;
+  gap: clamp(2.5rem, 7vw, 6rem); padding-block: 2rem 5rem;
+}
+.flyer img {
+  width: 100%; height: auto; display: block; transform: rotate(-3deg);
+  box-shadow: 0 16px 38px #16020875;
+}
+.flyer h1 {
+  font-size: clamp(4rem, 8.1vw, 6.6rem); letter-spacing: -.015em;
+  line-height: 1.04; color: var(--ink); margin: 1.1rem 0;
+  text-shadow: 4px 5px 0 #140308;
+}
+.invite-copy p { margin: .2rem 0; }
+.edition-line, .plus { color: #ffc4bb; font-size: .96rem; }
+.pitch { font-size: clamp(1rem, 1.6vw, 1.28rem); }
+.invite-copy .when { margin-top: 2rem; font-weight: 600; }
+.flyer .hero-actions { justify-content: start; gap: 1.25rem; margin: 1.6rem 0 1.1rem; }
+.flyer .button {
+  background: #f73545; color: #190307; font: 400 1.45rem Anton, Impact, sans-serif;
+  text-transform: uppercase; border-radius: 0; box-shadow: 4px 4px 0 #160208;
+}
+.flyer .button:hover { background: #ff756c; }
+.nine .text-link { color: var(--ink); text-underline-offset: .25em; }
+.nine main { max-width: 51rem; }
+.nine main section:first-child h2 { margin-top: 0; }
+.nine h2 { color: var(--ink); }
+.nine dt { color: var(--red); font-weight: 600; }
+.nine th, .nine td { border-color: #78444c; }
+.nine footer { border-color: #761124; font: 2rem Anton, Impact, sans-serif; }
+.nine .mapwrap { background: #4b1520; box-shadow: none; }
+.nine .mapwrap::after { display: none; }
+.nine .mapbar { color: var(--ink); background: #4b1520; }
+.nine .mapbar button, .nine .km { background: #26050b; }
+.nine .mapbar button:hover { background: #a5162f; }
+.nine .leaflet-container { color: #23181b; }
+.nine :focus-visible { outline: 3px solid white; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .nine .topnav { gap: 1rem; padding: .7rem 1.25rem; }
+  .nine .wordmark { font-size: 1.55rem; }
+  .flyer { display: flex; flex-direction: column; padding: 1.25rem 1rem 2.5rem; gap: 2rem; text-align: center; }
+  .flyer img { width: min(63vw, 38svh, 19rem); }
+  .flyer h1 { font-size: clamp(3.6rem, 14.5vw, 5.4rem); margin: .65rem 0; }
+  .flyer .hero-actions { justify-content: center; gap: .6rem 1.2rem; margin: 1.1rem 0; }
+  .invite-copy .when { margin-top: 1.2rem; }
+}

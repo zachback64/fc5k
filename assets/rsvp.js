@@ -31,7 +31,7 @@ form.addEventListener('submit', async event => {
     document.querySelector('#edit-link').value = location.href;
     state.textContent = 'RSVP saved.';
     document.querySelector('#saved h3').textContent = status === 'no' ? 'We’ll miss you.' : status === 'maybe' ? 'We’ll keep our fingers crossed.' : 'You’re on the list.';
-    document.querySelector('#saved-summary').textContent = status === 'no' ? 'Thanks for letting us know. If plans change, come back here.' : `${status === 'maybe' ? 'Tentatively' : 'Confirmed'}: ${size} ${size === 1 ? 'person' : 'people'}. December 26, 2026. Gather at 2, gun at 3.`;
+    document.querySelector('#saved-summary').textContent = status === 'no' ? 'Thanks for letting us know. If plans change, come back here.' : `${status === 'maybe' ? 'Tentatively' : 'Confirmed'}: ${size} ${size === 1 ? 'person' : 'people'}. December 28, 2026. Gather at 2, gun at 3.`;
     form.hidden = true;
     document.querySelector('#saved').hidden = false;
     document.querySelector('#edit-rsvp').focus();
@@ -46,11 +46,7 @@ document.querySelector('#edit-rsvp').onclick = () => {
 };
 (async () => {
   if (!token) {
-    state.textContent = 'Everyone’s welcome. Let us know if you’re coming.';
-    document.querySelector('#public-name').hidden = false;
-    form.elements.name.required = true;
-    for (let i = 1; i <= 20; i++) form.elements.party_size.add(new Option(String(i), String(i)));
-    form.hidden = false;
+    location.replace('https://partiful.com/e/zn0gHHD9T09G0XrouQB0');
     return;
   }
   try {

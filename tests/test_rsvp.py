@@ -86,7 +86,11 @@ class RSVPTest(unittest.TestCase):
         for path in ('/', '/rsvp', '/rsvp.html'):
             status, page, _ = self.request(path)
             self.assertEqual(status, 200)
-            self.assertNotIn(b'merch', page.lower())
+            self.assertNotIn(b'merch poll', page.lower())
+            self.assertNotIn(b'merch-panel', page.lower())
+            self.assertNotIn(b'merch.js', page.lower())
+            if path == '/':
+                self.assertIn(b'RSVP on Partiful', page)
         for path in ('/api/merch/catalog', '/assets/merch.js'):
             self.assertEqual(self.request(path)[0], 404)
         for path in ('/api/merch', '/api/merch/save'):

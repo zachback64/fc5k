@@ -1,6 +1,6 @@
 # FC5K trophy production plan
 
-Working plan, October 20, 2026. Event: December 26, 2026, per README.md. Dates below are internal targets, not confirmed supplier lead times.
+Working plan, October 20, 2026. Event: December 28, 2026, per README.md. Dates below are internal targets, not confirmed supplier lead times.
 
 Goal: finish the Frozen Icicle of Glory base strips by December 12, leaving two weeks for fixes and transport. Direction: thin black horizontal strips, etched logo/details, winner names hand engraved by Zach. Existing concept is acceptable as a starting point; dimensions, material and fabrication remain open.
 
@@ -10,7 +10,7 @@ Goal: finish the Frozen Icicle of Glory base strips by December 12, leaving two 
 - [ ] Target November 6, settle supplier, stock, attachment and final production files against the shop's requirements; approve proof and order. Supplier lead time must support the December 12 completion target.
 - [ ] Target November 20, receive parts and test Zach's engraving tool on matching stock. Confirm contrast, lettering size and mounting before touching finished strips. If delivery cannot meet this target, revise with the supplier while preserving assembly buffer.
 - [ ] By December 12, Zach engraves past winners, mounts strips and checks the finished trophy. Leave the 2026 winner space blank and keep spare stock for future winners.
-- [ ] December 26, award trophy; engrave the 2026 winner afterward.
+- [ ] December 28, award trophy; engrave the 2026 winner afterward.
 
 Archive currently lists: 2018 Zach; 2019 Kayla; 2020 Adam; 2021 Zach; 2022 Adam; 2023 Zach; 2024 Adam; 2025 Adam. Source: data/public.json. Confirm desired name format before inscription; do not infer surnames or missing times.
 

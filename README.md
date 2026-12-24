@@ -1,6 +1,6 @@
 # FC5K
 
-The Freezing Cold 5K. Elmhurst, Illinois. December 26.
+The Freezing Cold 5K. Elmhurst, Illinois. December 28.
 Perpetual trophy: the Frozen Icicle of Glory.
 
 Live site: [fc5k.vercel.app](https://fc5k.vercel.app)
@@ -10,7 +10,7 @@ Repo: [github.com/zachback64/fc5k](https://github.com/zachback64/fc5k)
 
 ## Status
 
-Public clubhouse site. Year eight was Ocho (2025). Next is Nueve: Saturday, December 26, 2026.
+Public clubhouse site. Year eight was Ocho (2025). Next is Nueve: Monday, December 28, 2026.
 
 The 2026 course follows Elmwood Terrace → Wilder Park (left fork) → Elmhurst University perimeter → Glos Memorial Park → home. The approved mapped line lives in `data/course.json` (4,988 m). The legacy routing script only rebuilds the green workshop option.
 Gather 2pm (hot chocolate and schnapps). Gun at 3.
@@ -25,7 +25,7 @@ python3 scripts/dev.py
 
 Open http://127.0.0.1:8766 for the site, `/rsvp` for public RSVPs, and `/host` for the host dashboard. The local launcher creates a host password in `data/private/host-password.txt` (gitignored, readable only by your user). Use the exact origin above; `localhost` is a different origin. For deployment, set a separate `FC5K_HOST_PASSWORD` outside git and run `server/app.py` directly.
 
-- Anyone can RSVP with their name, attendance, party size, activity, and notes.
+- Public RSVPs go to [Partiful](https://partiful.com/e/zn0gHHD9T09G0XrouQB0). The host dashboard covers local invitations only.
 - Successful public RSVPs receive a private edit link. Save it to return on any device.
 - Hosts create personalized invitations with a party-size limit and copy a ready-to-share message. No messages are automatically sent.
 - The dashboard shows confirmed and tentative headcounts, unanswered invitations, declined invitations, and private notes.
