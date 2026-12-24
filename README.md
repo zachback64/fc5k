@@ -94,6 +94,6 @@ If it is not yours, either buy it from the current registrant or pick another do
 - `data/public.json` — public-safe facts per year. Source for `history.html` and the Hall of Glory.
 - `python3 scripts/build.py` — rebuilds `history.html` (public) and `admin/index.html` (private).
 - `admin/`, `data/private/`, `photos/private/` are gitignored because this repo is public. They hold guest lists, posts, notes and every photo, and only exist on Zach's Mac. Open the admin page with `python3 -m http.server` then `/admin/`.
-- To publish a photo: copy a JPG into `photos/public/<year>/` and rebuild.
+- To publish a photo: strip its metadata, save it as a JPG in `photos/public/<year>/`, add it to that year's `.photos` row in `index.html`, and rebuild `history.html`.
 
 The merch poll is closed. Previous responses remain visible only in the private host archive.
