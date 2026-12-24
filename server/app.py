@@ -130,14 +130,18 @@ class Handler(BaseHTTPRequestHandler):
             with connect() as db:
                 rows = db.execute('SELECT id,name,max_guests,status,party_size,activity,notes,updated_at FROM invites ORDER BY created_at DESC, name').fetchall()
             return self.send(200, {'invites': [dict(row) for row in rows]})
+        if path in ('/trails', '/trails.html'):
+            self.send_response(302)
+            self.headers_common()
+            self.send_header('Location', '/#map')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return
         # Explicit allowlist: never serve source, databases, or the old private archive.
         files = {'/': 'index.html', '/index.html': 'index.html', '/history.html': 'history.html',
                  '/rsvp': 'rsvp.html', '/rsvp.html': 'rsvp.html', '/host': 'host.html',
                  '/style.css': 'style.css', '/logo.svg': 'logo.svg',
                  '/assets/rsvp.js': 'assets/rsvp.js', '/assets/host.js': 'assets/host.js',
-                 '/trails': 'trails.html', '/trails.html': 'trails.html',
-                 '/assets/trails.css': 'assets/trails.css', '/data/course-workshop.json': 'data/course-workshop.json',
-                 '/assets/trails.js': 'assets/trails.js', '/data/trail-review.json': 'data/trail-review.json',
                  '/data/course.json': 'data/course.json', '/event.ics': 'event.ics'}
         filename = files.get(path)
         if not filename and path.startswith('/photos/public/'):

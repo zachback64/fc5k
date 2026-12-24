@@ -41,7 +41,7 @@ Valhalla pedestrian routing on September 23 produced a **4.83 km** house-start l
 
 A western extension trial returned 8.31 km with unwanted detours around the creek corridor. It is rejected as a 5K candidate; it is retained only in `docs/trail-drafts.json` to document the routing result.
 
-Review map: `/trails` (uses `data/trail-review.json`).
+The `/trails` review map was retired December 23, 2026 and now redirects to the race map. Its page is in Git history.
 
 ## Six-course workshop
 
