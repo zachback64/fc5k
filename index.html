@@ -6,42 +6,33 @@
   <title>FC5K IX · Freezing Cold 5K</title>
   <meta name="description" content="The Freezing Cold 5K. Elmhurst, IL. December 28.">
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body class="nine">
-  <nav class="topnav" aria-label="Main">
-    <a class="wordmark" href="/">FC5K IX</a>
-    <a href="#course">Course</a><a href="history.html">Since 2018 ↗</a>
-  </nav>
   <header class="flyer">
     <img src="https://partiful.imgix.net/external/user/EdgNvv67DsVMA6gotAXcJPjFj4b2/JIehuGu3MUGw5dY2vCJxK?w=1000&amp;h=1414&amp;fit=clip" width="1000" height="1414" referrerpolicy="no-referrer" fetchpriority="high" alt="FC5K IX poster on a red M3">
     <div class="invite-copy">
-      <p class="edition-line">Ninth annual Freezing Cold 5K</p>
-      <h1>no merch.<br>no mercy.</h1>
-      <p class="pitch">the worst 5k of your life. do it anyways.</p>
-      <p class="when">Monday, December 28, 2026 · Elmhurst, IL</p>
-      <p>Gather at 2. Gun at 3. Festivities at 4.</p>
+      <h1>Freezing Cold 5K</h1>
+      <p class="when">Monday, December 28, 2026<br>Elmhurst, Illinois</p>
+      <dl class="schedule">
+        <dt>2 pm</dt><dd>Hot chocolate and schnapps</dd>
+        <dt>3 pm</dt><dd>5K. Outside, unfortunately.</dd>
+        <dt>4 pm</dt><dd>Awards and party</dd>
+      </dl>
+      <p>Run, walk, or just come over. Bring a friend.</p>
       <div class="hero-actions">
-        <a class="button" href="https://partiful.com/e/zn0gHHD9T09G0XrouQB0">RSVP on Partiful ↗</a>
+        <a class="button" href="https://partiful.com/e/zn0gHHD9T09G0XrouQB0">RSVP on Partiful</a>
         <a class="text-link" href="event.ics" download>Add to calendar</a>
       </div>
-      <p class="plus">Last year to be an OG. +1s always welcome.</p>
     </div>
   </header>
 
   <main>
-
-    <section>
-      <h2>The plan</h2>
-      <p class="count" id="countdown"></p>
-      <dl>
-        <dt>Gather at 2</dt><dd>Hot chocolate and schnapps at my house.</dd>
-        <dt>Gun at 3</dt><dd>Sharply. Be there for this part. It’s important.</dd>
-        <dt>Course</dt><dd>One loop from the house and back. Elmwood Terrace, Wilder Park, around Elmhurst University and through Glos Memorial Park. 4.99 km / 3.10 mi mapped.</dd>
-        <dt>After</dt><dd>Post-race refreshments, awards and a party at 4. Bring a change of clothes.</dd>
-      </dl>
-      <div class="mapwrap" id="course">
+    <section id="course">
+      <h2>Course</h2>
+      <p>One loop from the house through Wilder Park, around campus and back through Glos.</p>
+      <div class="mapwrap">
         <div id="map" class="map" aria-label="Course map"></div>
         <div class="mapbar" style="flex-wrap:wrap">
           <button type="button" id="satBtn">Satellite</button>
@@ -50,70 +41,46 @@
           <span id="mapnote"></span>
         </div>
       </div>
-      <ol class="cues">
-        <li><b>Elmwood.</b> Head south on Kenmore. Turn right on Adelia, then right on York. Go about 65 m north and cross York at Elmwood Terrace. Wait for a clear crossing.</li>
-        <li><b>Wilder.</b> Follow Elmwood west, turn right on Cottage Hill and cross Church by the greenhouse. Follow the east path, then turn left toward Wilder Mansion. Head north past the mansion and take the left fork toward Prospect. Turn left along Prospect to the southwest corner.</li>
-        <li><b>Around campus.</b> Cross Prospect and follow Elm Park west. Jog left on Hagans, then right to stay on Elm Park. Turn right on Grace, right on Alexander and left on Myrtle.</li>
-        <li><b>Glos.</b> Turn right on Park Avenue. Cross York, then turn right into Glos Memorial Park. Follow the curved path south to Marion.</li>
-        <li><b>Home.</b> Turn left on Marion, then right on Kenmore. Finish where you started.</li>
-      </ol>
-      <p>You don’t have to run the 5K to enjoy the FC5K. Come late, come for five minutes, come whenever your work schedule permits.</p>
+      <details>
+        <summary>Turn-by-turn directions</summary>
+        <ol class="cues">
+          <li><b>Elmwood.</b> Head south on Kenmore. Turn right on Adelia, then right on York. Go about 65 m north and cross York at Elmwood Terrace. Wait for a clear crossing.</li>
+          <li><b>Wilder.</b> Follow Elmwood west, turn right on Cottage Hill and cross Church by the greenhouse. Follow the east path, then turn left toward Wilder Mansion. Head north past the mansion and take the left fork toward Prospect. Turn left along Prospect to the southwest corner.</li>
+          <li><b>Around campus.</b> Cross Prospect and follow Elm Park west. Jog left on Hagans, then right to stay on Elm Park. Turn right on Grace, right on Alexander and left on Myrtle.</li>
+          <li><b>Glos.</b> Turn right on Park Avenue. Cross York, then turn right into Glos Memorial Park. Follow the curved path south to Marion.</li>
+          <li><b>Home.</b> Turn left on Marion, then right on Kenmore. Finish where you started.</li>
+        </ol>
+      </details>
     </section>
-
     <section>
-      <h2>Do I have to run?</h2>
-      <p>Yes. You may be excused with a valid doctor’s note. Dr. Backas will be on site with a notepad. Be warned. He may prescribe a 5K.</p>
+      <h2>Awards</h2>
+      <p>First place gets the Frozen Icicle of Glory. We also recognize last place, most and least clothed, and candy cane collectors.</p>
+      <details>
+        <summary>Past winners</summary>
+        <table>
+          <thead><tr><th>Year</th><th></th><th>Icicle</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>2018</td><td>I</td><td class="icicle">Zach</td><td>rain, 4:30 start, flashlights</td></tr>
+            <tr><td>2019</td><td>II</td><td class="icicle">Kayla</td><td></td></tr>
+            <tr><td>2020</td><td>III</td><td class="icicle">Adam</td><td>26°</td></tr>
+            <tr><td>2021</td><td>IV</td><td class="icicle">Zach</td><td></td></tr>
+            <tr><td>2022</td><td>V</td><td class="icicle">Adam</td><td>first shirts</td></tr>
+            <tr><td>2023</td><td>VI</td><td class="icicle">Zach</td><td>23:30, 39°</td></tr>
+            <tr><td>2024</td><td>VII</td><td class="icicle">Adam</td><td></td></tr>
+            <tr><td>2025</td><td>Ocho</td><td class="icicle">Adam</td><td>42°</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <p><a href="history.html">Race history since 2018</a></p>
     </section>
-
-    <section>
-      <h2>Trophies</h2>
-      <ul>
-        <li>First place overall gets the Frozen Icicle of Glory</li>
-        <li>Last place overall</li>
-        <li>Most clothed finisher</li>
-        <li>Least clothed finisher</li>
-        <li>Candy cane collectors</li>
-        <li>and some other stuff too</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Hall of Glory</h2>
-      <table>
-        <thead><tr><th>Year</th><th></th><th>Icicle</th><th></th></tr></thead>
-        <tbody>
-          <tr><td>2018</td><td>I</td><td class="icicle">Zach</td><td>rain, 4:30 start, flashlights</td></tr>
-          <tr><td>2019</td><td>II</td><td class="icicle">Kayla</td><td></td></tr>
-          <tr><td>2020</td><td>III</td><td class="icicle">Adam</td><td>26°</td></tr>
-          <tr><td>2021</td><td>IV</td><td class="icicle">Zach</td><td></td></tr>
-          <tr><td>2022</td><td>V</td><td class="icicle">Adam</td><td>first shirts</td></tr>
-          <tr><td>2023</td><td>VI</td><td class="icicle">Zach</td><td>23:30, 39°</td></tr>
-          <tr><td>2024</td><td>VII</td><td class="icicle">Adam</td><td></td></tr>
-          <tr><td>2025</td><td>Ocho</td><td class="icicle">Adam</td><td>42°</td></tr>
-          <tr><td>2026</td><td>IX</td><td class="icicle"></td><td></td></tr>
-        </tbody>
-      </table>
-      <p>Adam 4, Zach 3, Kayla 1. <a href="history.html">Every year</a>.</p>
-    </section>
-
-    <section>
-      <h2>Why</h2>
-      <p>For anyone who doesn’t want to come or run because it’s cold or you’re tired – that’s the point.</p>
-      <p>We run the FC5K because the weather tells us not to. Because our bodies fight it with every cell. Because together we overcome, together we run.</p>
-    </section>
-
   </main>
-
-  <footer>
-    <p><a href="https://partiful.com/e/zn0gHHD9T09G0XrouQB0">come FC5King run!!!</a></p>
-  </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script>
     fetch('data/course.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
       var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap', referrerPolicy: 'strict-origin-when-cross-origin' });
       var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' });
-      var map = L.map('map', { layers: [osm], zoomSnap: 0.25, scrollWheelZoom: true });
+      var map = L.map('map', { layers: [osm], zoomSnap: 0.25, scrollWheelZoom: false });
       var casing = L.polyline(c.shape, { color: '#fff', weight: 9, opacity: 0.9, lineJoin: 'round' }).addTo(map);
       var line = L.polyline(c.shape, { color: '#ff1e00', weight: 5, opacity: 1, lineJoin: 'round' }).addTo(map);
       map.fitBounds(line.getBounds(), { padding: [24, 24] });
@@ -183,14 +150,6 @@
       fullBtn.onclick = function () { setFull(!wrap.classList.contains('full')); };
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('full')) setFull(false); });
     });
-    (function () {
-      var gun = new Date('2026-12-28T15:00:00-06:00'), el = document.getElementById('countdown');
-      function tick() {
-        var s = Math.max(0, Math.floor((gun - Date.now()) / 1000));
-        el.textContent = Math.floor(s / 86400) + ' days ' + Math.floor(s % 86400 / 3600) + ' hrs ' + Math.floor(s % 3600 / 60) + ' min until the gun';
-      }
-      tick(); setInterval(tick, 30000);
-    })();
   </script>
 </body>
 </html>
