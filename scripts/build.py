@@ -2,7 +2,7 @@
 """Build the FC5K pages.
 
   admin/index.html  everything: guest lists, posts, notes, all photos. Gitignored, open locally.
-  history.html      public year-by-year page. No guest lists, no addresses, only photos/public/.
+  Public history is maintained in index.html. Keep the history.html redirect intact.
 
 Sources: data/public.json (committed) + data/private/* and photos/private/* (gitignored).
 Run: python3 scripts/build.py
@@ -128,33 +128,7 @@ def build_admin(pub):
     return out
 
 
-def build_public(pub):
-    body = ["<section><h1>History</h1><p>Eight runnings so far. Same neighborhood, same week, colder every time we tell it.</p></section>"]
-    for e in reversed(pub["editions"]):
-        y = str(e["year"])
-        body.append(f'<section id="y{y}"><h2>{y} · {esc(e["edition"])}</h2><dl>')
-        for k, label in (("date", "When"), ("winner", "Icicle"), ("time", "Winning time"), ("temp", "3 pm temp"),
-                         ("feels_like", "Felt like"), ("precipitation", "Rain and snow"),
-                         ("gun", "Gun"), ("went", "Ran / came"), ("course", "Course"), ("caption", "Caption"), ("notes", "Notes")):
-            if e.get(k) not in ("", None):
-                body.append(f"<dt>{label}</dt><dd>{esc(str(e[k]))}</dd>")
-        body.append("</dl>")
-        for q in e.get("quotes", []):
-            body.append(f"<blockquote>{esc(q)}</blockquote>")
-        pdir = PHOTOS / "public" / y
-        pics = sorted(p for p in pdir.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"}) if pdir.exists() else []
-        if pics:
-            body.append("<div class='grid'>" + "".join(
-                f'<img loading="lazy" src="{p.relative_to(ROOT)}" alt="FC5K {y}">' for p in pics) + "</div>")
-        body.append("</section>")
-    out = ROOT / "history.html"
-    out.write_text(PAGE.format(title="FC5K — History", robots="", css="style.css",
-                               sub='<a href="index.html">Home</a> · History', cls="", body="\n".join(body)))
-    return out
-
-
 if __name__ == "__main__":
     pub = json.loads((ROOT / "data" / "public.json").read_text())
-    print(build_public(pub))
     if PRIV.exists():
         print(build_admin(pub))

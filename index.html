@@ -5,8 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FC5K IX · Freezing Cold 5K</title>
   <meta name="description" content="The Freezing Cold 5K. Elmhurst, IL. December 28.">
+  <meta property="og:title" content="FC5K IX · Freezing Cold 5K">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fc5k.vercel.app/">
+  <meta property="og:description" content="Monday, December 28 in Elmhurst. Gather at 2, run at 3, party at 4. Last year to be an OG.">
+  <meta property="og:image" content="https://fc5k.vercel.app/photos/public/fc5k-ix.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1414">
+  <meta property="og:image:alt" content="FC5K IX race poster on a red BMW M3">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body class="nine">
@@ -23,16 +32,16 @@
   <main>
   <section id="view-race" role="tabpanel" aria-labelledby="tab-race">
     <div class="flyer">
-    <img src="https://partiful.imgix.net/external/user/EdgNvv67DsVMA6gotAXcJPjFj4b2/JIehuGu3MUGw5dY2vCJxK?w=1000&amp;h=1414&amp;fit=clip" width="1000" height="1414" referrerpolicy="no-referrer" fetchpriority="high" alt="FC5K IX poster on a red M3">
+    <img src="photos/public/fc5k-ix.jpg" width="1000" height="1414" referrerpolicy="no-referrer" fetchpriority="high" alt="FC5K IX poster on a red M3">
     <div class="invite-copy">
       <h1>Come FC5K <span>with us</span></h1>
-      <p class="when">The ninth annual Freezing Cold 5K.<br>Monday, December 28. Elmhurst, Illinois.</p>
+      <p class="when">Freezing Cold 5K · Elmhurst, IL · Since 2018<br>Monday, December 28 · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a></p>
       <dl class="schedule">
         <dt>2 pm</dt><dd>Hot chocolate and schnapps</dd>
         <dt>3 pm</dt><dd>5K. Outside, unfortunately.</dd>
         <dt>4 pm</dt><dd>Awards and party</dd>
       </dl>
-      <p class="over">Run, walk, or just come over. Bring a friend.</p>
+      <p class="over">Run, walk, or just come over. Last year to be an OG.</p>
       <div class="hero-actions">
         <a class="button" href="https://partiful.com/e/zn0gHHD9T09G0XrouQB0">RSVP on Partiful</a>
         <a class="text-link" href="event.ics" download>Add to calendar</a>
@@ -48,6 +57,7 @@
           <button type="button" id="satBtn">Satellite</button>
           <button type="button" id="fullBtn">Full screen</button>
           <button type="button" id="gpx" hidden>GPX ↓</button>
+          <button id="printCourse" hidden>Print</button>
           <span id="mapnote"></span>
         </div>
       </div>
@@ -55,12 +65,12 @@
     <div class="pager directions" aria-label="Route directions">
       <button type="button" aria-label="Previous direction">←</button>
       <div aria-live="polite">
-        <p><b>Elmwood loop.</b> Start and finish on Kenmore. Use the arrows for directions.</p>
-        <p hidden><b>Elmwood.</b> Head south on Kenmore. Turn right on Adelia, then right on York. Go about 65 m north and cross York at Elmwood Terrace. Wait for a clear crossing.</p>
-        <p hidden><b>Wilder.</b> Follow Elmwood west, turn right on Cottage Hill and cross Church by the greenhouse. Follow the east path, then turn left toward Wilder Mansion. Head north past the mansion and take the left fork toward Prospect. Turn left along Prospect to the southwest corner.</p>
-        <p hidden><b>Around campus.</b> Cross Prospect and follow Elm Park west. Jog left on Hagans, then right to stay on Elm Park. Turn right on Grace, right on Alexander and left on Myrtle.</p>
-        <p hidden><b>Glos.</b> Turn right on Park Avenue. Cross York, then turn right into Glos Memorial Park. Follow the curved path south to Marion.</p>
-        <p hidden><b>Home.</b> Turn left on Marion, then right on Kenmore. Finish where you started.</p>
+        <p><b>Elmwood loop.</b> Start and finish at <a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a>. Use the arrows for directions.</p>
+        <p hidden><b>1 of 5 · Elmwood Terrace.</b> Head south on Kenmore. Turn right on Adelia, then right on York. Go about 65 m north and cross York at Elmwood Terrace. Wait for a clear crossing.</p>
+        <p hidden><b>2 of 5 · Wilder Park.</b> Follow Elmwood west, turn right on Cottage Hill and cross Church by the greenhouse. Follow the east path, then turn left toward Wilder Mansion. Head north past the mansion and take the left fork toward Prospect. Turn left along Prospect to the southwest corner.</p>
+        <p hidden><b>3 of 5 · Around campus.</b> Cross Prospect and follow Elm Park west. Jog left on Hagans, then right to stay on Elm Park. Turn right on Grace, right on Alexander and left on Myrtle.</p>
+        <p hidden><b>4 of 5 · Park Avenue.</b> Turn right on Park Avenue. Cross York and turn right into Glos Memorial Park.</p>
+        <p hidden><b>5 of 5 · Glos and home.</b> Follow the curved path south to Marion. Turn left on Marion, then right on Kenmore. Finish where you started.</p>
       </div>
       <button type="button" aria-label="Next direction">→</button>
     </div>
@@ -69,17 +79,19 @@
     <div class="sheet questions">
       <h2>FAQ</h2>
       <details name="faq" open><summary>Do I have to run?</summary><p>No. You can walk. You can also stay at the house, which is heated.</p></details>
-      <details name="faq"><summary>Where and when?</summary><p>Monday, December 28 in Elmhurst. Meet at 2 pm, run at 3, party at 4. The address is on the <a href="https://partiful.com/e/zn0gHHD9T09G0XrouQB0">Partiful invite</a>.</p></details>
-      <details name="faq"><summary>Can I bring someone?</summary><p>Yes. Include them in your RSVP so we know how much hot chocolate to make.</p></details>
-      <details name="faq"><summary>What should I bring?</summary><p>Warm layers and a change of clothes for after the race.</p></details>
-      <details name="faq"><summary>What can I win?</summary><p>First place gets the Frozen Icicle of Glory. There’s also Saint Nick, Warmest Wardrobe, Coolest Cucumber and Rear Commodore, which is last place.</p></details>
-      <details name="faq"><summary>Is it exactly 5K?</summary><p>The map says 4,988 meters. We ran the other twelve in 2018.</p></details>
+      <details name="faq"><summary>Where and when?</summary><p>Monday, December 28 at <a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a> in Elmhurst. Meet at 2 pm, run at 3, party at 4.</p></details>
+      <details name="faq"><summary>Can I just come for the party?</summary><p>Yes. Come at 4 for awards and the party.</p></details>
+      <details name="faq"><summary>Can I bring someone?</summary><p>Yes. Include them on <a href="https://partiful.com/e/zn0gHHD9T09G0XrouQB0">Partiful</a> so we know how much hot chocolate to make.</p></details>
+      <details name="faq"><summary>Where should I park?</summary><p>Check the posted signs on nearby streets and leave driveways clear.</p></details>
+      <details name="faq"><summary>What if it snows?</summary><p>Check <a href="https://partiful.com/e/zn0gHHD9T09G0XrouQB0">Partiful</a> for updates before you head out. Bring warm layers and a change of clothes.</p></details>
+      <details name="faq"><summary>Are there shirts this year?</summary><p>No merch. No mercy.</p></details>
+      <details name="faq"><summary>What can I win?</summary><p>First gets the Frozen Icicle of Glory. Last gets Rear Commodore. There’s also Saint Nick, Warmest Wardrobe and Coolest Cucumber.</p></details>
     </div>
   </section>
   <section id="view-legacy" role="tabpanel" aria-labelledby="tab-legacy" hidden>
     <div class="sheet">
-      <h2>Frozen Icicle of Glory</h2>
-      <p class="muted">Adam 4 · Zach 3 · Kayla 1<br> <span class="cold">Races below freezing at 3 pm: 1 of 8</span></p>
+      <h2>Eight years of FC5K</h2>
+      <p class="muted">Frozen Icicle of Glory · Adam 4 · Zach 3 · Kayla 1<br> <span class="cold">Races below freezing at 3 pm: 1 of 8</span></p>
       <div class="years" aria-label="Race year">
         <button aria-pressed="false">2018</button>
         <button aria-pressed="false">2019</button>
@@ -95,7 +107,7 @@
           <div class="photos">
             <button type="button"><img src="photos/public/2018/1.jpg" width="1500" height="1125" loading="lazy" alt="Four runners at the front door, 2018"></button>
           </div>
-          <h3>Uno · won by Zach</h3>
+          <h3>Uno · <span aria-hidden="true">🏆</span> <span class="winner-label">Won by </span>Zach</h3>
           <p>Thursday, December 27, 2018</p>
           <p><b>The OGs there at the beginning.</b> Zach’s to Butterfield Park to Adam’s. 3.3 miles. Rain or shine. Trophies for first, last, most clothed, least clothed, and Candy Cane Collectors. Finished at a hot tub.</p>
           <dl class="weather">
@@ -108,7 +120,7 @@
           <div class="photos">
             <button type="button"><img src="photos/public/2019/1.jpg" width="1500" height="1125" loading="lazy" alt="The 2019 group"></button>
           </div>
-          <h3>Dos · won by Kayla</h3>
+          <h3>Dos · <span aria-hidden="true">🏆</span> <span class="winner-label">Won by </span>Kayla</h3>
           <p>Sunday, December 22, 2019</p>
           <p><b>The TIGHT PACK that ran together.</b> Zach’s to Butterfield Park to Adam’s. Hot tub confirmed to be hot.</p>
           <dl class="weather">
@@ -121,7 +133,7 @@
           <div class="photos">
             <button type="button"><img src="photos/public/2020/1.jpg" width="1500" height="1125" loading="lazy" alt="Masked and distanced, 2020"></button>
           </div>
-          <h3>Tres · won by Adam</h3>
+          <h3>Tres · <span aria-hidden="true">🏆</span> <span class="winner-label">Won by </span>Adam</h3>
           <p>Saturday, December 26, 2020</p>
           <p><b>The COVID warriors.</b> Adam’s to Butterfield Park to Zach’s. Reversed for fire pit logistics. Outdoors, distanced, masked. Masks turn out to be convenient in December.</p>
           <dl class="weather">
@@ -135,7 +147,7 @@
             <button type="button"><img src="photos/public/2021/1.jpg" width="1125" height="1500" loading="lazy" alt="The 2021 group on the front steps"></button>
             <button type="button"><img src="photos/public/2021/2.jpg" width="750" height="1334" loading="lazy" alt="On the course, 2021"></button>
           </div>
-          <h3>Cuatro · won by Zach</h3>
+          <h3>Cuatro · <span aria-hidden="true">🏆</span> <span class="winner-label">Won by </span>Zach</h3>
           <p>Sunday, December 26, 2021</p>
           <p><b>The full Backas Brother turnout.</b> Adam’s to Butterfield Park to Zach’s. Hot tub afterwards. Bring a bathing suit.</p>
           <dl class="weather">
@@ -151,7 +163,7 @@
             <button type="button"><img src="photos/public/2022/2.jpg" width="1132" height="1500" loading="lazy" alt="In the snow, 2022"></button>
             <button type="button"><img src="photos/public/2022/3.jpg" width="1125" height="1500" loading="lazy" alt="The wreath, 2022"></button>
           </div>
-          <h3>Cinco · won by Adam</h3>
+          <h3>Cinco · <span aria-hidden="true">🏆</span> <span class="winner-label">Won by </span>Adam</h3>
           <p>Monday, December 26, 2022</p>
           <p><b>The enormous lineup that showed up for the fifth anniversary!</b> Zach’s to Butterfield Park and back. The FC5K V long sleeve was our first shirt. First year on Partiful.</p>
           <dl class="weather">
@@ -166,7 +178,7 @@
             <button type="button"><img src="photos/public/2023/2.jpg" style="object-position: 12%" width="1500" height="1125" loading="lazy" alt="A runner and a dog, 2023"></button>
             <button type="button"><img src="photos/public/2023/3.jpg" width="1125" height="1500" loading="lazy" alt="The winner, 2023"></button>
           </div>
-          <h3>Seis · won by Zach</h3>
+          <h3>Seis · <span aria-hidden="true">🏆</span> <span class="winner-label">Won by </span>Zach</h3>
           <p>Friday, December 29, 2023 · Winning time 23:30</p>
           <p><b>The pack was incredibly tight and stayed close all the way into the chute.</b> Zach’s to Butterfield Park and back. Hot tub fully operational. Awards: Saint Nick, Warmest Wardrobe, Coolest Cucumber, Rear Commodore.</p>
           <dl class="weather">
@@ -180,7 +192,7 @@
             <button type="button"><img src="photos/public/2024/1.jpg" width="1500" height="1500" loading="lazy" alt="The 2024 group"></button>
             <button type="button"><img src="photos/public/2024/2.jpg" width="980" height="1500" loading="lazy" alt="On the course, 2024"></button>
           </div>
-          <h3>Siete · won by Adam</h3>
+          <h3>Siete · <span aria-hidden="true">🏆</span> <span class="winner-label">Won by </span>Adam</h3>
           <p>Thursday, December 26, 2024</p>
           <p><b>The runners / walkers of the 7th annual Freezing Cold 5K.</b> Snacks and hot chocolate at 3. Pizza after.</p>
           <dl class="weather">
@@ -196,7 +208,7 @@
             <button type="button"><img src="photos/public/2025/2.jpg" width="1125" height="1500" loading="lazy" alt="On the trail, 2025"></button>
             <button type="button"><img src="photos/public/2025/3.jpg" width="1125" height="1500" loading="lazy" alt="The winner, 2025"></button>
           </div>
-          <h3>Ocho · won by Adam</h3>
+          <h3>Ocho · <span aria-hidden="true">🏆</span> <span class="winner-label">Won by </span>Adam</h3>
           <p>Friday, December 26, 2025</p>
           <p>Zach’s to Jack’s to Kayla’s and back. The trophy arrived by CTA.</p>
           <dl class="weather">
@@ -206,7 +218,7 @@
           </dl>
         </article>
       </div>
-      <p class="muted source">Weather recorded at O’Hare.</p>
+      <p class="muted source">O’Hare weather · 2:51 pm readings.</p>
     </div>
   </section>
   <section id="view-lore" role="tabpanel" aria-labelledby="tab-lore" hidden>
@@ -217,7 +229,7 @@
           <div class="photos">
             <button type="button"><img src="photos/public/lore/note.jpg" width="1200" height="1000" loading="lazy" alt="Jack’s physician’s note, with a candy cane"></button>
           </div>
-          <p class="muted">1 of 8</p>
+          <p class="muted">1 of 7</p>
           <h2>The Exemption</h2>
           <p class="muted record">2025 · 1 patient · 1 candy cane</p>
           <p>On race day Jack presented a physician’s note granting an exemption from running, due to “freezing or extreme cold temperatures.” It was 45°F.</p><p>The physician’s name is given as “Physician’s Name.” The signature appears to be Jack’s.</p>
@@ -226,7 +238,7 @@
           <div class="photos">
             <button type="button"><img src="photos/public/lore/aquatic.jpg" width="1400" height="933" loading="lazy" alt="Runners in a hot tub, timed by an official"></button>
           </div>
-          <p class="muted">2 of 8</p>
+          <p class="muted">2 of 7</p>
           <h2>The Aquatic</h2>
           <p class="muted record">2021 · 5,000 m · 104°F · Status: ongoing</p>
           <p>Contested entirely in the hot tub, in 2,381 lengths.</p><p>Nobody has finished. Nobody has asked to leave.</p>
@@ -235,7 +247,7 @@
           <div class="photos">
             <button type="button"><img src="photos/public/lore/professional.jpg" width="1400" height="933" loading="lazy" alt="A professional runner alone on a couch with $40"></button>
           </div>
-          <p class="muted">3 of 8</p>
+          <p class="muted">3 of 7</p>
           <h2>The Professional</h2>
           <p class="muted record">2017 · Purse: $40</p>
           <p>Prize money was added to attract a stronger field. It attracted one man. He ran 13:52, accepted the forty dollars and stayed until nine.</p><p>Nobody knew what to talk to him about.</p>
@@ -244,7 +256,7 @@
           <div class="photos">
             <button type="button"><img src="photos/public/lore/alpine.jpg" width="1400" height="933" loading="lazy" alt="Five mountaineers on a very small hill"></button>
           </div>
-          <p class="muted">4 of 8</p>
+          <p class="muted">4 of 7</p>
           <h2>The Alpine</h2>
           <p class="muted record">2023 · 5,000 m of climbing · 3 m hill</p>
           <p>An attempt to qualify Elmhurst as a mountain race, using 1,667 laps of a sledding hill.</p><p>Suspended on lap four when a six-year-old asked if everyone was okay.</p>
@@ -253,7 +265,7 @@
           <div class="photos">
             <button type="button"><img src="photos/public/lore/indoor.jpg" width="1400" height="933" loading="lazy" alt="Runners circling a dining table as dinner arrives"></button>
           </div>
-          <p class="muted">5 of 8</p>
+          <p class="muted">5 of 7</p>
           <h2>The Indoor</h2>
           <p class="muted record">1994 · 417 laps · Kitchen, dining room, living room</p>
           <p>Moved inside due to weather, which was nice. The leader was disqualified for wearing shoes in the house.</p><p>Everyone else withdrew when dinner was ready.</p>
@@ -262,7 +274,7 @@
           <div class="photos">
             <button type="button"><img src="photos/public/lore/metric.jpg" width="1400" height="933" loading="lazy" alt="Three runners stopped at different points on a road"></button>
           </div>
-          <p class="muted">6 of 8</p>
+          <p class="muted">6 of 7</p>
           <h2>The Metric</h2>
           <p class="muted record">1975 · 11 starters · 11 finish lines</p>
           <p>Held to celebrate America’s conversion to the metric system. Nobody knew how far five kilometers was, so runners stopped when it felt right.</p><p>The winner is believed to be in Iowa.</p>
@@ -271,19 +283,10 @@
           <div class="photos">
             <button type="button"><img src="photos/public/lore/fun-run.jpg" width="1400" height="933" loading="lazy" alt="Three reviewers watching one runner in the sleet"></button>
           </div>
-          <p class="muted">7 of 8</p>
+          <p class="muted">7 of 7</p>
           <h2>The Fun Run</h2>
           <p class="muted record">2016 · Distance: 5K · Fun: disputed</p>
           <p>An independent review found none.</p>
-        </article>
-        <article hidden>
-          <div class="photos">
-            <button type="button"><img src="photos/public/lore/surplus.jpg" width="1400" height="933" loading="lazy" alt="Officials measuring a street and updating a ledger"></button>
-          </div>
-          <p class="muted">8 of 8</p>
-          <h2>The Surplus</h2>
-          <p class="muted record">2018–2051 · Balance: 299 m</p>
-          <p>The first FC5K was 3.3 miles, or 311 meters too long. This year’s is 12 meters short. The committee has applied the credit.</p><p>At this rate we owe nobody anything until 2051.</p>
         </article>
       </div>
       <div class="pager">
@@ -293,6 +296,7 @@
     </div>
   </section>
   </main>
+  <section id="courseSheet" hidden></section>
   <dialog class="lightbox" aria-label="Photo">
     <img alt="">
     <div class="pager">
@@ -308,7 +312,7 @@
     const tabs = Array.from(document.querySelectorAll('[role=tab]'));
     let fitCourse;
     function activate() {
-      const hash = location.hash.slice(1);
+      const [hash, item] = location.hash.slice(1).split('/');
       const key = hash === 'course' ? 'map' : hash;
       const current = tabs.find(t => t.id === 'tab-' + key) || tabs[0];
       for (const tab of tabs) {
@@ -317,6 +321,9 @@
         tab.setAttribute('aria-selected', active);
         document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
       }
+      if (key === 'legacy') selectYear(item);
+      if (key === 'lore') selectStory(item);
+      window.scrollTo(0, 0);
       if (key !== 'map' && document.body.classList.contains('noscroll')) {
         document.getElementById('fullBtn').click();
       }
@@ -342,11 +349,57 @@
     window.addEventListener('hashchange', activate);
     const years = document.querySelectorAll('.years button');
     const records = document.querySelectorAll('#view-legacy article');
-    years.forEach((button, i) => button.onclick = () => {
-      years.forEach((year, j) => {
-        year.setAttribute('aria-pressed', i === j);
-        records[j].hidden = i !== j;
+    const stories = [...document.querySelectorAll('.story article')];
+    const slugs = stories.map(entry => entry.querySelector('h2').textContent.toLowerCase().replace(/^the /, '').replaceAll(' ', '-'));
+    function selectYear(value) {
+      let index = [...years].findIndex(button => button.textContent === value);
+      if (index < 0) index = years.length - 1;
+      years.forEach((button, i) => {
+        button.setAttribute('aria-pressed', i === index);
+        records[i].hidden = i !== index;
       });
+    }
+    function selectStory(value) {
+      const index = Math.max(0, slugs.indexOf(value));
+      stories.forEach((entry, i) => entry.hidden = i !== index);
+    }
+    function changeEntry(section, value) {
+      history.replaceState(null, '', '#' + section + '/' + value);
+      if (section === 'legacy') selectYear(value);
+      else selectStory(value);
+    }
+    years.forEach(button => button.onclick = () => changeEntry('legacy', button.textContent));
+    function stepStory(delta) {
+      const index = stories.findIndex(entry => !entry.hidden);
+      changeEntry('lore', slugs[(index + delta + stories.length) % stories.length]);
+    }
+    document.querySelectorAll('.story .pager button').forEach((button, i) => {
+      button.onclick = () => stepStory(i ? 1 : -1);
+    });
+    function swipe(element, step) {
+      let start;
+      element.addEventListener('touchstart', e => {
+        start = e.touches.length === 1 ? e.touches[0] : null;
+      }, {passive: true});
+      element.addEventListener('touchend', e => {
+        if (!start) return;
+        const dx = start.clientX - e.changedTouches[0].clientX;
+        const dy = start.clientY - e.changedTouches[0].clientY;
+        start = null;
+        if (Math.abs(dx) > Math.max(48, 1.5 * Math.abs(dy))) step(Math.sign(dx));
+      }, {passive: true});
+    }
+    swipe(document.querySelector('#view-legacy'), delta => {
+      const index = [...records].findIndex(entry => !entry.hidden);
+      changeEntry('legacy', years[(index + delta + years.length) % years.length].textContent);
+    });
+    swipe(document.querySelector('#view-lore'), stepStory);
+    document.querySelectorAll('.photos img').forEach(img => {
+      if (img.complete && img.naturalWidth) return;
+      const button = img.parentElement;
+      button.dataset.status = 'Loading…';
+      img.onload = () => delete button.dataset.status;
+      img.onerror = () => { button.dataset.status = 'Photo unavailable'; };
     });
     const lightbox = document.querySelector('.lightbox');
     const [previous, next, close] = lightbox.querySelectorAll('button');
@@ -375,18 +428,16 @@
       if (event.key === 'ArrowLeft') showShot(shot - 1);
       if (event.key === 'ArrowRight') showShot(shot + 1);
     };
-    function paginate(selector, pages) {
-      let index = 0;
-      const entries = document.querySelectorAll(pages);
-      document.querySelectorAll(selector + ' button').forEach((button, i) => {
-        button.onclick = () => {
-          index = (index + (i ? 1 : -1) + entries.length) % entries.length;
-          entries.forEach((entry, j) => entry.hidden = j !== index);
-        };
-      });
-    }
-    paginate('.story .pager', '.story article');
-    paginate('.directions', '.directions p');
+    swipe(lightbox, delta => showShot(shot + delta));
+    const instructions = [...document.querySelectorAll('.directions p')];
+    let leg = 0, highlightLeg;
+    document.querySelectorAll('.directions button').forEach((button, i) => {
+      button.onclick = () => {
+        leg = (leg + (i ? 1 : -1) + instructions.length) % instructions.length;
+        instructions.forEach((entry, j) => entry.hidden = j !== leg);
+        if (highlightLeg) highlightLeg();
+      };
+    });
     let loading = false;
     function loadCourse() {
       if (loading) return;
@@ -394,18 +445,32 @@
       fetch('data/course.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
         var streets = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Streets &copy; Esri' });
         var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' });
-        var map = L.map('map', { layers: [streets], zoomSnap: 0.25, scrollWheelZoom: false });
+        var map = L.map('map', { layers: [streets], zoomSnap: 0.25, scrollWheelZoom: false, zoomAnimation: false });
         var casing = L.polyline(c.shape, { color: '#fff', weight: 9, opacity: 0.9, lineJoin: 'round' }).addTo(map);
         var line = L.polyline(c.shape, { color: '#ff1e00', weight: 5, opacity: 1, lineJoin: 'round' }).addTo(map);
+        // Each leg includes the shared endpoint of its predecessor.
+        let offset = 0;
+        const segments = c.legs.map(({n}) => {
+          const segment = c.shape.slice(offset, offset + n);
+          offset += n - 1;
+          return segment;
+        });
+        const focusLine = L.polyline([], {color: '#ff1e00', weight: 7, interactive: false}).addTo(map);
+        highlightLeg = () => {
+          focusLine.setLatLngs(leg ? segments[leg - 1] : []);
+          line.setStyle({color: leg ? '#674850' : '#ff1e00', weight: leg ? 3 : 5});
+          fitCourse();
+          drawArrows();
+        };
         fitCourse = () => {
-          map.invalidateSize();
-          map.fitBounds(line.getBounds(), { padding: [24, 24] });
+          map.invalidateSize({animate: false});
+          map.fitBounds((leg ? focusLine : line).getBounds(), { padding: [28, 28], maxZoom: 17, animate: false });
         };
         fitCourse();
         new ResizeObserver(() => {
           if (!document.getElementById('view-map').hidden) fitCourse();
         }).observe(map.getContainer());
-        L.marker(c.start, { icon: L.divIcon({ className: 'km start', html: 'Start', iconSize: [48, 26] }), title: 'Start / finish' }).addTo(map).bindPopup('Start and finish. 238 S Kenmore.');
+        L.marker(c.start, { icon: L.divIcon({ className: 'km start', html: 'Start', iconSize: [48, 26] }), title: 'Start / finish' }).addTo(map).bindPopup('Start and finish<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a>');
 
         // km markers
         var d = 0, next = 1, R = 6371000;
@@ -433,13 +498,34 @@
           link.click();
           setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
         };
+        const printButton = document.getElementById('printCourse');
+        printButton.hidden = false;
+        printButton.onclick = () => window.print();
+        window.addEventListener('beforeprint', () => {
+          if (document.getElementById('view-map').hidden) return;
+          const sheet = document.getElementById('courseSheet');
+          const xy = ([lat, lon]) => [(lon - c.start[1]) * 83000, (c.start[0] - lat) * 111320];
+          const pts = c.shape.map(xy);
+          const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+          const left = Math.min(...xs) - 65, top = Math.min(...ys) - 65;
+          const box = [left, top, Math.max(...xs) - left + 65, Math.max(...ys) - top + 65];
+          sheet.innerHTML = '<h1>FC5K IX · Elmwood loop</h1><p>Monday, December 28, 2026 · 3 pm · 238 S Kenmore Ave, Elmhurst, IL</p>' +
+            '<svg viewBox="' + box.join(' ') + '" aria-label="Course diagram, north up">' +
+            '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#48131e" stroke-width="9" stroke-linejoin="round"/>' +
+            segments.map((points, i) => {
+              const [x,y] = xy(points[0]);
+              return '<g transform="translate(' + x + ' ' + y + ')"><circle r="38" fill="#48131e"/><text text-anchor="middle" y="16" fill="white" font-size="48">' + (i+1) + '</text></g>';
+            }).join('') + '</svg><p>North is up. Numbers mark the start of each leg. Finish at 1.</p>';
+          instructions.slice(1).forEach(entry => sheet.append(entry.cloneNode(true)));
+        });
         var arrows = L.layerGroup().addTo(map);
         function drawArrows() {
           arrows.clearLayers();
           var gap = 45;
-          for (var j = 1; j < c.shape.length; j++) {
-            var from = map.latLngToLayerPoint(c.shape[j - 1]);
-            var delta = map.latLngToLayerPoint(c.shape[j]).subtract(from);
+          const path = leg ? segments[leg - 1] : c.shape;
+          for (var j = 1; j < path.length; j++) {
+            var from = map.latLngToLayerPoint(path[j - 1]);
+            var delta = map.latLngToLayerPoint(path[j]).subtract(from);
             var length = Math.hypot(delta.x, delta.y);
             while (gap < length) {
               var pos = map.layerPointToLatLng(from.add(delta.multiplyBy(gap / length)));
@@ -453,13 +539,13 @@
           }
         }
         map.on('zoomend', drawArrows);
-        drawArrows();
+        highlightLeg();
         var satBtn = document.getElementById('satBtn'), onSat = false;
         satBtn.onclick = function () {
           onSat = !onSat;
           if (onSat) { map.removeLayer(streets); sat.addTo(map); satBtn.textContent = 'Map'; }
           else { map.removeLayer(sat); streets.addTo(map); satBtn.textContent = 'Satellite'; }
-          casing.bringToFront(); line.bringToFront();
+          casing.bringToFront(); line.bringToFront(); focusLine.bringToFront();
         };
         var fullBtn = document.getElementById('fullBtn'), wrap = document.querySelector('.mapwrap');
         function setFull(on) {

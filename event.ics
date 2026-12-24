@@ -4,12 +4,14 @@ PRODID:-//FC5K//Nueve//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:nueve-2026@fc5k.org
-DTSTAMP:20261224T052500Z
-SEQUENCE:1
+DTSTAMP:20261224T065648Z
+SEQUENCE:2
 DTSTART:20261228T200000Z
-SUMMARY:FC5K IX · Freezing Cold 5K
-LOCATION:Elmhurst\, Illinois
-DESCRIPTION:Gather at 2 PM Central. Gun at 3 PM. Festivities at 4 PM.
+DTEND:20261228T220000Z
+SUMMARY:FC5K IX · Gathering and race
+LOCATION:238 S Kenmore Ave\, Elmhurst\, Illinois
+DESCRIPTION:Gather at 2 PM Central. Gun at 3 PM. Awards and party start
+  at 4 PM.
 URL:https://partiful.com/e/zn0gHHD9T09G0XrouQB0
 END:VEVENT
 END:VCALENDAR

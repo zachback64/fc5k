@@ -586,3 +586,86 @@ input[type=radio] { accent-color: var(--red); width: 18px; height: 18px; }
   .invite-copy .schedule :is(dt, dd) { padding-block: clamp(.6rem, 2.6vh, 1.9rem); }
   .nine .invite-copy .over { margin-bottom: clamp(.7rem, 2vh, 1.4rem); font-size: clamp(1rem, 2.1vh, 1.35rem); }
 }
+
+/* Keep the single-screen layout when it fits, with a scroll fallback. */
+body.nine:not(.noscroll) { overflow: auto; }
+.nine [role=tabpanel] { align-items: safe center; }
+.nine #view-race, .nine #view-map, .nine #view-faq { align-items: stretch; }
+.nine .invite-copy .hero-actions { flex-wrap: wrap; gap: .3rem 1rem; }
+.invite-copy .when a { color: inherit; display: inline-block; }
+.nine .invite-copy .over { display: block; }
+.nine .mapbar { gap: .35rem; }
+.nine .mapbar button { padding-inline: .65rem; }
+.nine .mapwrap { min-height: 14rem; }
+.nine .directions { font-size: clamp(.96rem, 1.6vw, 1.18rem); line-height: 1.42; }
+.nine .directions a, .nine .questions a { color: inherit; }
+.nine .leaflet-popup-content a { color: #601e2b; }
+.nine .photos button[data-status] { position: relative; background: #511923; }
+.photos button[data-status]::after { content: attr(data-status); position: absolute; inset: 0; display: grid; place-items: center; font-size: .8rem; color: var(--mute); }
+.nine #view-lore .pager { gap: 1rem; }
+#view-lore .pager button { width: 48px; height: 48px; flex-basis: 48px; }
+.nine #view-legacy .photos, .nine #view-lore .photos { min-height: 7rem; }
+@media (min-width: 900px) and (min-height: 501px) {
+  .nine #view-faq .sheet { grid-template-rows: auto repeat(4, minmax(min-content, 1fr)); }
+  .nine #view-faq summary { font-size: clamp(1.15rem, 3vh, 2rem); padding: 1.4vh 0 .6vh; }
+  #view-faq details p { font-size: clamp(1rem, 2vh, 1.36rem); line-height: 1.38; }
+}
+@media (max-width: 1020px) {
+  .nine .invite-copy .button { flex: 1 0 100%; }
+  .nine .invite-copy .hero-actions { justify-content: space-between; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .nine .flyer img { min-height: 7rem; }
+  .nine .invite-copy .when { font-size: clamp(.82rem,3.8vw,1rem); }
+  .nine .invite-copy .over { font-size: .9rem; }
+  .nine .invite-copy { gap: 1vh; }
+  .nine .invite-copy .hero-actions { gap: 0 .5rem; }
+  .nine .mapbar button { padding-inline: .45rem; font-size: .8rem; }
+  #mapnote { font-size: .75rem; }
+  .nine .directions { align-items: start; gap: .4rem; padding-top: .7rem; }
+  .directions p { margin-top: 0; }
+
+}
+@media (max-height: 680px) {
+  .nine .invite-copy .schedule :is(dt, dd) { padding-block: .45rem; }
+  .nine .invite-copy .over { margin-block: .4rem; }
+}
+@media (max-width: 899px) and (min-height: 501px) {
+  .nine #view-faq summary { padding-block: .75rem .4rem; font-size: 1.12rem; }
+  #view-faq details p { font-size: 1rem; }
+}
+@media (max-height: 500px), (max-width: 639px) {
+  .nine #view-lore .sheet { min-height: min-content; }
+}
+@media print {
+  @page { margin: 12mm; }
+  body.nine:has(#view-map:not([hidden])) { display: block; height: auto; color: #23181b; background: white; font: 11pt/1.32 system-ui, sans-serif; }
+  .nine:has(#view-map:not([hidden])) :is(.bar, main) { display: none; }
+  .nine:has(#view-map:not([hidden])) #courseSheet, #courseSheet p[hidden] { display: block !important; }
+  #courseSheet svg { width: 100%; height: 90mm; }
+  #courseSheet h1 { font-size: 20pt; color: #340a12; }
+  #courseSheet p { color: #23181b; margin: 7pt 0; }
+}
+@media (max-width: 639px), (min-width: 640px) and (orientation: portrait) {
+  .nine :is(#view-legacy, #view-lore) .sheet { height: auto; min-height: 100%; }
+  .nine #view-lore .sheet > div:first-of-type, .nine #view-legacy .sheet > div:not(.years) { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .nine :is(#view-lore, #view-legacy) article { flex: 1 0 auto; height: auto; }
+  .nine :is(#view-lore, #view-legacy) .photos:is(*, :has(button:nth-child(4))) { flex: 1 0 8rem; height: 8rem; min-height: 8rem; }
+  .nine :is(#view-lore, #view-legacy) { grid-template-rows: minmax(100%,auto); }
+}
+@media (min-width: 640px) and (max-width: 899px) and (orientation: landscape) {
+  .nine #view-lore article { grid-template-columns: 1fr 1fr; font-size: .92rem; }
+  .nine #view-lore h2 { font-size: 1.85rem; margin: 0; }
+
+}
+@media (min-width: 1024px) and (min-height: 700px) {
+  .nine .invite-copy { justify-content: center; }
+  .nine .invite-copy .schedule { margin-block: clamp(1.6rem, 6vh, 4.5rem); }
+}
+.winner-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (min-width: 640px) and (orientation: landscape) {
+  .nine :is(#view-legacy, #view-lore) .sheet > div[aria-live],
+  .nine :is(#view-legacy, #view-lore) article { min-height: min-content; }
+  .nine :is(#view-legacy, #view-lore) .photos { contain: size; }
+}

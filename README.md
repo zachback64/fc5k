@@ -10,7 +10,7 @@ Repo: [github.com/zachback64/fc5k](https://github.com/zachback64/fc5k)
 
 ## Status
 
-Public clubhouse site. Year eight was Ocho (2025). Next is Nueve: Monday, December 28, 2026.
+Public clubhouse site. Year eight was Ocho (2025). Next is FC5K IX on Monday, December 28, 2026.
 
 The 2026 course follows Elmwood Terrace → Wilder Park (left fork) → Elmhurst University perimeter → Glos Memorial Park → home. The approved mapped line lives in `data/course.json` (4,988 m). The legacy routing script only rebuilds the green workshop option.
 Gather 2pm (hot chocolate and schnapps). Gun at 3.
@@ -91,9 +91,9 @@ If it is not yours, either buy it from the current registrant or pick another do
 
 ## Data and pages
 
-- `data/public.json` — public-safe facts per year. Source for `history.html` and the Hall of Glory.
-- `python3 scripts/build.py` — rebuilds `history.html` (public) and `admin/index.html` (private).
+- `data/public.json` — public-safe facts per year. Keep these in sync with Legacy in `index.html`.
+- `python3 scripts/build.py` — rebuilds the private `admin/index.html`. The old `history.html` links redirect to Legacy.
 - `admin/`, `data/private/`, `photos/private/` are gitignored because this repo is public. They hold guest lists, posts, notes and every photo, and only exist on Zach's Mac. Open the admin page with `python3 -m http.server` then `/admin/`.
-- To publish a photo: strip its metadata, save it as a JPG in `photos/public/<year>/`, add it to that year's `.photos` row in `index.html`, and rebuild `history.html`.
+- To publish a photo: strip its metadata, save it as a JPG in `photos/public/<year>/`, add it to that year's `.photos` row in `index.html`.
 
 The merch poll is closed. Previous responses remain visible only in the private host archive.
