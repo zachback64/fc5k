@@ -50,6 +50,28 @@ class RSVPTest(unittest.TestCase):
         self.assertEqual(code, 200)
         return cookie.split(';')[0]
 
+    def test_course_voting(self):
+        url = '/api/votes'
+        _, initial, cookie = self.request(url)
+        self.assertEqual(initial['totals'], dict.fromkeys(app.COURSES, 0))
+        first = cookie.split(';')[0]
+        second = self.request(url)[2].split(';')[0]
+        self.assertNotEqual(first, second)
+        self.assertEqual(self.request(url, {'course':'arthur'})[0], 400)
+        self.assertEqual(self.request(url, {'course':'other'}, first)[0], 400)
+        self.assertEqual(self.request(url, {'course':'arthur'}, first, 'https://example.com')[0], 403)
+        for voter in (first, first, second):
+            self.assertEqual(self.request(url, {'course':'arthur'}, voter)[0], 200)
+        self.assertEqual(self.request(url, cookie=first)[1]['totals']['arthur'], 2)
+        changed = self.request(url, {'course':'wilder'}, first)[1]
+        self.assertEqual(changed['choice'], 'wilder')
+        self.assertEqual(changed['totals']['arthur'], 1)
+        self.assertEqual(self.request(url, cookie=second)[1]['choice'], 'arthur')
+        removed = self.request(url, {'course':''}, first)[1]
+        self.assertIsNone(removed['choice'])
+        self.assertEqual(sum(removed['totals'].values()), 1)
+        self.request(url, {'course':''}, second)
+
     def test_course_comments(self):
         url = '/api/comments'
         data = {'course': 'arthur', 'nickname': ' Guest ', 'message': 'Great loop'}

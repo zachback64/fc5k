@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="FC5K IX race poster on a red BMW M3">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body class="nine">
@@ -61,6 +61,7 @@
         </div>
         <div class="course-meta">
           <span id="rail" aria-live="polite">Claremont loop</span>
+          <button id="vote-open" aria-haspopup="dialog">Vote</button>
           <button id="discuss" disabled>Comments</button>
         </div>
         <div id="map" class="map" aria-label="Course map"></div>
@@ -312,6 +313,17 @@
   </section>
   </main>
   <section id="courseSheet" hidden></section>
+  <dialog id="poll" aria-labelledby="poll-title">
+    <div class="thread-top"><h2 id="poll-title">Which course should we run?</h2><button type="button" aria-label="Close poll">×</button></div>
+    <p>One vote per browser. You can change it anytime.</p>
+    <form>
+      <div id="choices" role="radiogroup" aria-labelledby="poll-title"></div>
+      <div class="thread-actions"><span id="vote-total"></span><button type="button" id="withdraw" hidden>Remove my vote</button></div>
+      <button id="cast" disabled>Cast vote</button>
+    </form>
+    <div role="status" id="vote-status"></div>
+  </dialog>
+  <script src="/assets/votes.js"></script>
   <dialog id="discussion" aria-labelledby="thread-title">
     <div class="thread-top"><h2 id="thread-title"></h2><button type="button" aria-label="Close comments">×</button></div>
     <form id="comment-form">
@@ -354,6 +366,10 @@
         document.getElementById('fullBtn').click();
       }
       if (key === 'map') {
+        if (item === 'vote') {
+          history.replaceState(null, '', '#map');
+          document.getElementById('vote-open').click();
+        }
         if (selectCourse) selectCourse(item);
         else loadCourse();
       }

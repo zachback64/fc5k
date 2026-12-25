@@ -707,3 +707,28 @@ body.nine:not(.noscroll) { overflow: auto; }
   .nine .course-picker button { min-height:32px; font-size:.76rem; }
   .course-meta { font-size:.8rem; padding:.2rem 0; }
 }
+
+/* Course ballot */
+.course-meta #rail { margin-right:auto; }
+.nine #vote-open, .nine #cast { color:var(--bg); background:var(--ink); min-height:40px; padding:.5rem 1rem; font-weight:600; border-radius:8px; }
+.nine #vote-open:hover, .nine #cast:enabled:hover { background:var(--red); }
+.nine #discuss { background:transparent; color:var(--ink); border:1px solid #98565e; }
+.nine #discuss:hover { background:var(--panel); }
+#poll { color:var(--ink); background:var(--bg); border:1px solid #74353e; border-radius:16px; width:min(28rem,94vw); padding:1.2rem; max-height:92dvh; overscroll-behavior:contain; }
+#poll::backdrop { background:#120208bb; }
+#poll h2 { font-size:1.4rem; }
+#poll p, #poll .thread-actions, #vote-status { color:var(--mute); font-size:.9rem; }
+#poll .thread-actions { min-height:46px; }
+#choices label { display:flex; align-items:center; gap:.7rem; cursor:pointer; padding:.85rem; margin:.45rem 0; border-radius:8px; border:1px solid #74353e; background:linear-gradient(to right,#692531 var(--share),#20070c var(--share)); }
+#choices label:has(:checked) { border-color:var(--ink); }
+#choices input { accent-color:#cb3925; margin:0; }
+#choices strong { margin-left:auto; }
+#withdraw { text-decoration:underline; padding:.6rem 0; }
+#cast { width:100%; }
+#cast:disabled { opacity:.65; cursor:default; }
+#vote-status:not(:empty) { margin-top:.7rem; }
+@media(max-width:550px) {
+  .course-meta { gap:.35rem; line-height:1.2; }
+  .nine #vote-open, .nine #discuss { padding:.45rem .6rem; }
+  .nine #view-map .mapwrap:not(.full) { min-height:24rem; }
+}

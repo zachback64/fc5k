@@ -17,6 +17,8 @@ Gather 2pm (hot chocolate and schnapps). Gun at 3.
 
 The Map tab keeps Claremont as the current course. Proposed shapes live in the alternatives field of `data/course.json`. The links are `/#map/arthur`, `/#map/wilder` and `/#map/chandler`. Public comments are separate from invitations. The latest 100 per course appear in Comments. Authors can remove a comment in the browser that posted it. Hosts can sign in at /host and open Comments on any route to moderate it.
 
+The course poll opens at `/#map/vote`. One changeable selection per browser cookie (90 days), independent of RSVP, with public totals and no automatic course change. The database stores the cookie hash and course key in `course_votes_ix`.
+
 ## Local
 
 The public pages are static HTML; RSVP and host tools run on the Python server with SQLite. Python 3.9+ is required, with no third-party dependencies.
