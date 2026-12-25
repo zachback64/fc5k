@@ -68,6 +68,7 @@
         <div class="mapbar" style="flex-wrap:wrap">
           <button type="button" id="satBtn">Satellite</button>
           <button type="button" id="fullBtn">Full screen</button>
+          <button id="parkZoom" hidden>Zoom to Wilder</button>
           <button type="button" id="gpx" hidden>GPX ↓</button>
           <button id="printCourse" hidden>Print</button>
           <span id="mapnote"></span>
@@ -500,6 +501,14 @@
           return segment;
         });
         const focusLine = L.polyline([], {color: '#ff1e00', weight: 7, interactive: false}).addTo(map);
+        const parkLine = L.polyline([], {color:'#006747', weight:7, interactive:false}).addTo(map);
+        const parkZoom = document.getElementById('parkZoom');
+        let closeUp = false;
+        parkZoom.onclick = () => {
+          closeUp = !closeUp;
+          parkZoom.textContent = closeUp ? 'Whole route' : 'Zoom to Wilder';
+          fitCourse();
+        };
         highlightLeg = () => {
           focusLine.setLatLngs(leg ? segments[leg - 1] : []);
           line.setStyle({color: leg ? '#674850' : '#ff1e00', weight: leg ? 3 : 5});
@@ -508,8 +517,8 @@
         };
         fitCourse = () => {
           map.invalidateSize({animate: false});
-          const bounds = (leg ? focusLine : line).getBounds();
-          if (c !== current && !ghost.isEmpty()) bounds.extend(ghost.getBounds());
+          const bounds = L.latLngBounds((closeUp ? parkLine : leg ? focusLine : line).getLatLngs());
+          if (!closeUp && c !== current && !ghost.isEmpty()) bounds.extend(ghost.getBounds());
           map.fitBounds(bounds, { padding: [28, 28], maxZoom: 17, animate: false });
         };
         fitCourse();
@@ -621,6 +630,10 @@
             (rail ? rail + ' m by the tracks' : 'No stretch by the tracks');
           leg = 0;
           instructions.forEach((entry, i) => entry.hidden = i !== 0);
+          closeUp = false;
+          parkZoom.hidden = !c.parkPasses;
+          parkZoom.textContent = 'Zoom to Wilder';
+          parkLine.setLatLngs((c.parkPasses || []).map(([start,end]) => c.shape.slice(start,end+1)));
           casing.setLatLngs(c.shape);
           line.setLatLngs(c.shape);
           refreshMarkers();
@@ -639,7 +652,7 @@
           onSat = !onSat;
           if (onSat) { map.removeLayer(streets); sat.addTo(map); satBtn.textContent = 'Map'; }
           else { map.removeLayer(sat); streets.addTo(map); satBtn.textContent = 'Satellite'; }
-          casing.bringToFront(); line.bringToFront(); focusLine.bringToFront();
+          casing.bringToFront(); line.bringToFront(); focusLine.bringToFront(); parkLine.bringToFront();
         };
         var fullBtn = document.getElementById('fullBtn'), wrap = document.querySelector('.mapwrap');
         function setFull(on) {
