@@ -502,6 +502,9 @@
         });
         const focusLine = L.polyline([], {color: '#ff1e00', weight: 7, interactive: false}).addTo(map);
         const parkLine = L.polyline([], {color:'#006747', weight:7, interactive:false}).addTo(map);
+        const crossingCheck = L.circleMarker(c.start, {
+          radius: 7, weight: 2, color: '#431504', fillColor: '#ffbf45', fillOpacity: 1
+        }).bindPopup('Check the path across the conservatory service entrance before race day.');
         const parkZoom = document.getElementById('parkZoom');
         let closeUp = false;
         parkZoom.onclick = () => {
@@ -631,6 +634,8 @@
           leg = 0;
           instructions.forEach((entry, i) => entry.hidden = i !== 0);
           closeUp = false;
+          crossingCheck.remove();
+          if (c.checkPoint) crossingCheck.setLatLng(c.checkPoint).addTo(map);
           parkZoom.hidden = !c.parkPasses;
           parkZoom.textContent = 'Zoom to Wilder';
           parkLine.setLatLngs((c.parkPasses || []).map(([start,end]) => c.shape.slice(start,end+1)));
@@ -653,6 +658,7 @@
           if (onSat) { map.removeLayer(streets); sat.addTo(map); satBtn.textContent = 'Map'; }
           else { map.removeLayer(sat); streets.addTo(map); satBtn.textContent = 'Satellite'; }
           casing.bringToFront(); line.bringToFront(); focusLine.bringToFront(); parkLine.bringToFront();
+          if (map.hasLayer(crossingCheck)) crossingCheck.bringToFront();
         };
         var fullBtn = document.getElementById('fullBtn'), wrap = document.querySelector('.mapwrap');
         function setFull(on) {
