@@ -66,12 +66,13 @@
     <div class="pager directions" aria-label="Route directions">
       <button type="button" aria-label="Previous direction">←</button>
       <div aria-live="polite">
-        <p><b>Elmwood loop.</b> Start and finish at <a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a>. Use the arrows for directions.</p>
-        <p hidden><b>1 of 5 · Elmwood Terrace.</b> Head south on Kenmore. Turn right on Adelia, then right on York. Go about 65 m north and cross York at Elmwood Terrace. Wait for a clear crossing.</p>
-        <p hidden><b>2 of 5 · Wilder Park.</b> Follow Elmwood west, turn right on Cottage Hill and cross Church by the greenhouse. Follow the east path, then turn left toward Wilder Mansion. Head north past the mansion and take the left fork toward Prospect. Turn left along Prospect to the southwest corner.</p>
-        <p hidden><b>3 of 5 · Around campus.</b> Cross Prospect and follow Elm Park west. Jog left on Hagans, then right to stay on Elm Park. Turn right on Grace, right on Alexander and left on Myrtle.</p>
-        <p hidden><b>4 of 5 · Park Avenue.</b> Turn right on Park Avenue. Cross York and turn right into Glos Memorial Park.</p>
-        <p hidden><b>5 of 5 · Glos and home.</b> Follow the curved path south to Marion. Turn left on Marion, then right on Kenmore. Finish where you started.</p>
+        <p><b>Claremont loop.</b> Start and finish at <a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a>. Use the arrows for directions.</p>
+        <p hidden><b>1 of 6 · Elmwood Terrace.</b> Head south on Kenmore. Turn right on Adelia, then right on York. Go about 65 m north and cross York at Elmwood Terrace. Wait for a clear crossing. Follow Elmwood west, turn right on Cottage Hill and cross Church.</p>
+        <p hidden><b>2 of 6 · Wilder Park.</b> Continue north on Cottage Hill to Arthur. Turn left into Wilder Park. Follow the path as it bends south, then turn right around the south side of Wilder Mansion. Turn left on Prospect toward Church.</p>
+        <p hidden><b>3 of 6 · Claremont and Winthrop.</b> Cross Prospect and Church at the corner. Head south on Prospect, then right on Claremont, left on Hagans and right on Winthrop.</p>
+        <p hidden><b>4 of 6 · Around campus.</b> Turn right on Grace. Turn right on Alexander and continue past the stadium. Turn left on Prospect and head north to Park Avenue.</p>
+        <p hidden><b>5 of 6 · Park Avenue.</b> Turn right on Park Avenue. Cross York and take the bridge over Palmer Drive.</p>
+        <p hidden><b>6 of 6 · Glos and home.</b> Just past the bridge, turn right. Follow the sidewalk along the west edge of Glos Memorial Park. Turn left on Marion, then right on Kenmore to finish where you started.</p>
       </div>
       <button type="button" aria-label="Next direction">→</button>
     </div>
@@ -492,10 +493,10 @@
         gpx.hidden = false;
         gpx.onclick = function () {
           var points = c.shape.map(function (p) { return '<trkpt lat="' + p[0] + '" lon="' + p[1] + '"/>'; });
-          var xml = '<gpx version="1.1" creator="FC5K" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>FC5K Elmwood 2026</name><trkseg>' + points.join('') + '</trkseg></trk></gpx>';
+          var xml = '<gpx version="1.1" creator="FC5K" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>FC5K Claremont 2026</name><trkseg>' + points.join('') + '</trkseg></trk></gpx>';
           var link = document.createElement('a');
           link.href = URL.createObjectURL(new Blob([xml], { type: 'application/gpx+xml' }));
-          link.download = 'FC5K-Elmwood-2026.gpx';
+          link.download = 'FC5K-Claremont-2026.gpx';
           link.click();
           setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
         };
@@ -510,7 +511,7 @@
           const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
           const left = Math.min(...xs) - 65, top = Math.min(...ys) - 65;
           const box = [left, top, Math.max(...xs) - left + 65, Math.max(...ys) - top + 65];
-          sheet.innerHTML = '<h1>FC5K IX · Elmwood loop</h1><p>Monday, December 28, 2026 · 3 pm · 238 S Kenmore Ave, Elmhurst, IL</p>' +
+          sheet.innerHTML = '<h1>FC5K IX · Claremont loop</h1><p>Monday, December 28, 2026 · 3 pm · 238 S Kenmore Ave, Elmhurst, IL</p>' +
             '<svg viewBox="' + box.join(' ') + '" aria-label="Course diagram, north up">' +
             '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#48131e" stroke-width="9" stroke-linejoin="round"/>' +
             segments.map((points, i) => {

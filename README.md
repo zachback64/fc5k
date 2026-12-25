@@ -12,7 +12,7 @@ Repo: [github.com/zachback64/fc5k](https://github.com/zachback64/fc5k)
 
 Public clubhouse site. Year eight was Ocho (2025). Next is FC5K IX on Monday, December 28, 2026.
 
-The 2026 course follows Elmwood Terrace → Wilder Park (left fork) → Elmhurst University perimeter → Glos Memorial Park → home. The approved mapped line lives in `data/course.json` (4,988 m). The legacy routing script only rebuilds the green workshop option.
+The 2026 course follows Elmwood Terrace → Wilder Park → Claremont → Hagans → Winthrop → Grace → Alexander → Prospect → Park Avenue → Palmer along Glos Memorial Park → Marion → Kenmore. The mapped line in `data/course.json` measures 5.00 km. Leg endpoints overlap by one point. The legacy routing script only rebuilds the green workshop option.
 Gather 2pm (hot chocolate and schnapps). Gun at 3.
 
 ## Local
