@@ -19,6 +19,9 @@ ORIGIN = os.environ.get('FC5K_ORIGIN', 'http://127.0.0.1:8766').rstrip('/')
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
 
+COURSES = ('claremont', 'arthur', 'wilder', 'chandler')
+
+
 class PostgresConnection:
     def __init__(self, db):
         self.db = db
@@ -55,6 +58,10 @@ def initialize():
             notes TEXT NOT NULL DEFAULT '', updated_at INTEGER, created_at INTEGER NOT NULL)''')
         db.execute('CREATE TABLE IF NOT EXISTS merch_responses (invite_id TEXT PRIMARY KEY REFERENCES invites(id), payload TEXT NOT NULL, updated_at INTEGER NOT NULL)')
         db.execute('CREATE TABLE IF NOT EXISTS host_sessions (token_hash TEXT PRIMARY KEY, expires_at INTEGER NOT NULL)')
+        db.execute('''CREATE TABLE IF NOT EXISTS course_comments (
+            id TEXT PRIMARY KEY, course TEXT NOT NULL, nickname TEXT NOT NULL,
+            message TEXT NOT NULL, created_at BIGINT NOT NULL, owner_hash TEXT NOT NULL)''')
+        db.execute('CREATE INDEX IF NOT EXISTS comments_course ON course_comments(course, created_at)')
         db.execute('CREATE TABLE IF NOT EXISTS rate_limits (bucket TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires_at INTEGER NOT NULL)')
 
 
@@ -118,6 +125,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
+        if path.startswith('/api/comments/'):
+            course = path[len('/api/comments/'):]
+            if course not in COURSES:
+                return self.send(404, {'error': 'Unknown course.'})
+            with connect() as db:
+                rows = db.execute('''SELECT id,nickname,message,created_at FROM course_comments
+                    WHERE course=? ORDER BY created_at DESC, id DESC LIMIT 100''', (course,)).fetchall()
+            return self.send(200, {'comments': [dict(row) for row in rows], 'host': self.authorized()})
         if path == '/api/host/merch':
             if not self.authorized():
                 return self.send(401, {'error': 'Sign in to continue.'})
@@ -141,6 +156,7 @@ class Handler(BaseHTTPRequestHandler):
         files = {'/': 'index.html', '/index.html': 'index.html', '/history.html': 'history.html',
                  '/rsvp': 'rsvp.html', '/rsvp.html': 'rsvp.html', '/host': 'host.html',
                  '/style.css': 'style.css', '/logo.svg': 'logo.svg',
+                 '/assets/comments.js': 'assets/comments.js',
                  '/assets/rsvp.js': 'assets/rsvp.js', '/assets/host.js': 'assets/host.js',
                  '/data/course.json': 'data/course.json', '/event.ics': 'event.ics'}
         filename = files.get(path)
@@ -169,6 +185,32 @@ class Handler(BaseHTTPRequestHandler):
             self.send(400, {'error': 'Please check the fields and try again.'})
 
     def post(self, path, data):
+        if path == '/api/comments':
+            course, nickname, message = data.get('course'), data.get('nickname', ''), data.get('message')
+            if course not in COURSES or not isinstance(nickname, str) or not isinstance(message, str):
+                raise ValueError()
+            if not message.strip() or len(message) > 600 or len(nickname) > 32 or '\x00' in nickname + message:
+                raise ValueError()
+            if self.rate_limited('course-comments', 10, 300):
+                return self.send(429, {'error': 'Please wait a few minutes before posting again.'})
+            comment_id, owner = secrets.token_urlsafe(16), secrets.token_urlsafe(32)
+            with connect() as db:
+                db.execute('''INSERT INTO course_comments (id,course,nickname,message,created_at,owner_hash)
+                    VALUES (?,?,?,?,?,?)''', (comment_id, course, nickname.strip(), message.strip(),
+                                             int(time.time()*1000), digest(owner)))
+            return self.send(201, {'id': comment_id, 'owner': owner})
+        if path == '/api/comments/remove':
+            comment_id, owner = data.get('id'), data.get('owner', '')
+            if not isinstance(comment_id, str) or not isinstance(owner, str):
+                raise ValueError()
+            host = self.authorized()
+            with connect() as db:
+                deleted = db.execute('''DELETE FROM course_comments
+                    WHERE id=? AND (owner_hash=? OR ?=1) RETURNING id''',
+                    (comment_id, digest(owner), int(host))).fetchone()
+            if not deleted:
+                return self.send(403, {'error': 'Only the author or host can remove this comment.'})
+            return self.send(200, {'ok': True})
         if path == '/api/host/login':
             if self.rate_limited('login', 10, 900):
                 return self.send(429, {'error': 'Too many attempts. Try again in 15 minutes.'})

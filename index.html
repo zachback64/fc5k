@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="FC5K IX race poster on a red BMW M3">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body class="nine">
@@ -53,6 +53,16 @@
   </section>
   <section id="view-map" role="tabpanel" aria-labelledby="tab-map" hidden>
       <div class="mapwrap">
+        <div class="course-picker" role="group" aria-label="Compare courses">
+          <button data-route="claremont" aria-pressed="true">Current</button>
+          <button data-route="arthur">A · Arthur</button>
+          <button data-route="wilder">B · Wilder twice</button>
+          <button data-route="chandler">C · Chandler</button>
+        </div>
+        <div class="course-meta">
+          <span id="rail" aria-live="polite">Claremont loop</span>
+          <button id="discuss" disabled>Comments</button>
+        </div>
         <div id="map" class="map" aria-label="Course map"></div>
         <div class="mapbar" style="flex-wrap:wrap">
           <button type="button" id="satBtn">Satellite</button>
@@ -63,6 +73,9 @@
         </div>
       </div>
 
+    <div id="proposal" hidden aria-live="polite"><b></b> <span></span>
+      <label><input type="checkbox" checked id="compare"> Show current course in gray</label>
+    </div>
     <div class="pager directions" aria-label="Route directions">
       <button type="button" aria-label="Previous direction">←</button>
       <div aria-live="polite">
@@ -299,6 +312,17 @@
   </section>
   </main>
   <section id="courseSheet" hidden></section>
+  <dialog id="discussion" aria-labelledby="thread-title">
+    <div class="thread-top"><h2 id="thread-title"></h2><button type="button" aria-label="Close comments">×</button></div>
+    <form id="comment-form">
+      <label>Nickname (optional)<input name="nickname" maxlength="32" autocomplete="off"></label>
+      <label>Comment<textarea name="message" required maxlength="600" rows="3" placeholder="What do you think of this route?"></textarea></label>
+      <div class="thread-actions"><small>Public on this site. Leave out private details.</small><button>Post comment</button></div>
+    </form>
+    <p role="status" id="feedback"></p>
+    <div id="posts"></div>
+  </dialog>
+  <script src="/assets/comments.js"></script>
   <dialog class="lightbox" aria-label="Photo">
     <img alt="">
     <div class="pager">
@@ -312,7 +336,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script>
     const tabs = Array.from(document.querySelectorAll('[role=tab]'));
-    let fitCourse;
+    let fitCourse, selectCourse;
     function activate() {
       const [hash, item] = location.hash.slice(1).split('/');
       const key = hash === 'course' ? 'map' : hash;
@@ -330,7 +354,7 @@
         document.getElementById('fullBtn').click();
       }
       if (key === 'map') {
-        if (fitCourse) fitCourse();
+        if (selectCourse) selectCourse(item);
         else loadCourse();
       }
     }
@@ -448,6 +472,8 @@
         var streets = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Streets &copy; Esri' });
         var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' });
         var map = L.map('map', { layers: [streets], zoomSnap: 0.25, scrollWheelZoom: false, zoomAnimation: false });
+        const current = c;
+        const ghost = L.polyline([], {color:'#514954', weight:4, dashArray:'7 7', interactive:false}).addTo(map);
         var casing = L.polyline(c.shape, { color: '#fff', weight: 9, opacity: 0.9, lineJoin: 'round' }).addTo(map);
         var line = L.polyline(c.shape, { color: '#ff1e00', weight: 5, opacity: 1, lineJoin: 'round' }).addTo(map);
         // Each leg includes the shared endpoint of its predecessor.
@@ -466,7 +492,9 @@
         };
         fitCourse = () => {
           map.invalidateSize({animate: false});
-          map.fitBounds((leg ? focusLine : line).getBounds(), { padding: [28, 28], maxZoom: 17, animate: false });
+          const bounds = (leg ? focusLine : line).getBounds();
+          if (c !== current && !ghost.isEmpty()) bounds.extend(ghost.getBounds());
+          map.fitBounds(bounds, { padding: [28, 28], maxZoom: 17, animate: false });
         };
         fitCourse();
         new ResizeObserver(() => {
@@ -475,20 +503,24 @@
         L.marker(c.start, { icon: L.divIcon({ className: 'km start', html: 'Start', iconSize: [48, 26] }), title: 'Start / finish' }).addTo(map).bindPopup('Start and finish<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a>');
 
         // km markers
-        var d = 0, next = 1, R = 6371000;
-        for (var i = 1; i < c.shape.length; i++) {
-          var a = c.shape[i - 1], b = c.shape[i];
-          var dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
-          var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-          var seg = 2 * R * Math.asin(Math.sqrt(h));
-          if (d + seg >= next * 1000 && next <= 4) {
-            var t = (next * 1000 - d) / seg;
-            L.marker([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], { icon: L.divIcon({ className: 'km', html: next + 'K', iconSize: [26, 26] }), interactive: false }).addTo(map);
-            next++;
+        const kmMarkers = L.layerGroup().addTo(map);
+        function refreshMarkers() {
+          kmMarkers.clearLayers();
+          var d = 0, next = 1, R = 6371000;
+          for (var i = 1; i < c.shape.length; i++) {
+            var a = c.shape[i - 1], b = c.shape[i];
+            var dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
+            var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            var seg = 2 * R * Math.asin(Math.sqrt(h));
+            if (d + seg >= next * 1000 && next <= 4) {
+              var t = (next * 1000 - d) / seg;
+              L.marker([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], { icon: L.divIcon({ className: 'km', html: next + 'K', iconSize: [26, 26] }), interactive: false }).addTo(kmMarkers);
+              next++;
+            }
+            d += seg;
           }
-          d += seg;
+          document.getElementById('mapnote').textContent = c.km.toFixed(2) + ' km / ' + c.miles.toFixed(2) + ' mi';
         }
-        document.getElementById('mapnote').textContent = c.km.toFixed(2) + ' km / ' + c.miles.toFixed(2) + ' mi';
         var gpx = document.getElementById('gpx');
         gpx.hidden = false;
         gpx.onclick = function () {
@@ -506,6 +538,13 @@
         window.addEventListener('beforeprint', () => {
           if (document.getElementById('view-map').hidden) return;
           const sheet = document.getElementById('courseSheet');
+          if (c !== current) {
+            sheet.replaceChildren();
+            const title = document.createElement('h1');
+            title.textContent = c.name + ' · Proposed course';
+            sheet.append(title, c.desc);
+            return;
+          }
           const xy = ([lat, lon]) => [(lon - c.start[1]) * 83000, (c.start[0] - lat) * 111320];
           const pts = c.shape.map(xy);
           const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
@@ -541,7 +580,44 @@
           }
         }
         map.on('zoomend', drawArrows);
-        highlightLeg();
+        const compare = document.getElementById('compare');
+        const proposal = document.getElementById('proposal');
+        const picker = document.querySelectorAll('[data-route]');
+        function overlay() {
+          ghost.setLatLngs(c !== current && compare.checked ? current.shape : []);
+          fitCourse();
+        }
+        compare.onchange = overlay;
+        selectCourse = key => {
+          if (!Object.hasOwn(current.alternatives, key)) key = 'claremont';
+          c = current.alternatives[key] || current;
+          const live = c === current;
+          picker.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.route === key));
+          proposal.hidden = live;
+          document.querySelector('.directions').hidden = !live;
+          printButton.hidden = gpx.hidden = !live;
+          if (!live) {
+            proposal.querySelector('b').textContent = c.name + ' · Proposed.';
+            proposal.querySelector('span').textContent = c.desc;
+          }
+          const rail = live ? 553 : c.rail;
+          document.getElementById('rail').textContent = (live ? 'Current' : 'Proposed') + ' · ' +
+            (rail ? rail + ' m by the tracks' : 'No stretch by the tracks');
+          leg = 0;
+          instructions.forEach((entry, i) => entry.hidden = i !== 0);
+          casing.setLatLngs(c.shape);
+          line.setLatLngs(c.shape);
+          refreshMarkers();
+          overlay();
+          highlightLeg();
+          setDiscussion(key, live ? 'Claremont loop' : c.name);
+        };
+        picker.forEach(btn => btn.onclick = () => {
+          const key = btn.dataset.route;
+          history.replaceState(null, '', key === 'claremont' ? '#map' : '#map/' + key);
+          selectCourse(key);
+        });
+        selectCourse(location.hash.split('/')[1]);
         var satBtn = document.getElementById('satBtn'), onSat = false;
         satBtn.onclick = function () {
           onSat = !onSat;
@@ -557,7 +633,7 @@
           fitCourse();
         }
         fullBtn.onclick = function () { setFull(!wrap.classList.contains('full')); };
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('full')) setFull(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.querySelector('dialog[open]') && wrap.classList.contains('full')) setFull(false); });
       }).catch(() => {
         loading = false;
         document.getElementById('mapnote').textContent = 'Map unavailable. Try again.';

@@ -50,6 +50,27 @@ class RSVPTest(unittest.TestCase):
         self.assertEqual(code, 200)
         return cookie.split(';')[0]
 
+    def test_course_comments(self):
+        url = '/api/comments'
+        data = {'course': 'arthur', 'nickname': ' Guest ', 'message': 'Great loop'}
+        for change in [{'message': ' '}, {'message': 'x'*601}, {'nickname': 'x'*33}, {'course': 'other'}]:
+            self.assertEqual(self.request(url, dict(data, **change))[0], 400)
+        self.assertEqual(self.request(url, data, origin='https://example.com')[0], 403)
+        code, created, _ = self.request(url, data)
+        self.assertEqual(code, 201)
+        result = self.request(url + '/arthur')[1]
+        self.assertFalse(result['host'])
+        self.assertEqual(set(result['comments'][0]), {'nickname','message','id','created_at'})
+        self.assertEqual(result['comments'][0]['nickname'], 'Guest')
+        self.assertFalse(self.request(url + '/wilder')[1]['comments'])
+        self.assertEqual(self.request(url + '/remove', dict(created, owner='other'))[0], 403)
+        self.assertEqual(self.request(url + '/remove', created)[0], 200)
+        created = self.request(url, data)[1]
+        cookie = self.login()
+        self.assertTrue(self.request(url + '/arthur', cookie=cookie)[1]['host'])
+        self.assertEqual(self.request(url + '/remove', {'id': created['id']}, cookie)[0], 200)
+        self.assertFalse(self.request(url + '/arthur')[1]['comments'])
+
     def test_invitation_lifecycle(self):
         cookie = self.login()
         code, result, _ = self.request('/api/host/invites', {'name': 'Test household', 'max_guests': 3}, cookie)
