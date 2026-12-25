@@ -5,7 +5,7 @@
   const status = poll.querySelector('#vote-status');
   const cast = poll.querySelector('#cast');
   const withdraw = poll.querySelector('#withdraw');
-  const names = {claremont:'Claremont · Current', arthur:'A · Arthur', wilder:'B · Wilder twice', chandler:'C · Chandler'};
+  const names = {claremont:'Claremont · Current', arthur:'A · Arthur', wilder:'B · Wilder twice', chandler:'C · Chandler', eight:'D · Figure eight'};
   let saved, busy = false;
 
   function controls() {

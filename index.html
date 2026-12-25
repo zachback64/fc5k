@@ -58,6 +58,7 @@
           <button data-route="arthur">A · Arthur</button>
           <button data-route="wilder">B · Wilder twice</button>
           <button data-route="chandler">C · Chandler</button>
+          <button data-route="eight">D · Figure eight</button>
         </div>
         <div class="course-meta">
           <span id="rail" aria-live="polite">Claremont loop</span>
@@ -69,6 +70,8 @@
           <button type="button" id="satBtn">Satellite</button>
           <button type="button" id="fullBtn">Full screen</button>
           <button id="parkZoom" hidden>Zoom to Wilder</button>
+          <button type="button" data-pass hidden>1 · To quad</button>
+          <button type="button" data-pass hidden>2 · To Arthur</button>
           <button type="button" id="gpx" hidden>GPX ↓</button>
           <button id="printCourse" hidden>Print</button>
           <span id="mapnote"></span>
@@ -506,7 +509,21 @@
           radius: 7, weight: 2, color: '#431504', fillColor: '#ffbf45', fillOpacity: 1
         }).bindPopup('Check the path across the conservatory service entrance before race day.');
         const parkZoom = document.getElementById('parkZoom');
-        let closeUp = false;
+        const passes = document.querySelectorAll('[data-pass]');
+        let closeUp = false, activePass = null;
+        function showPass(index) {
+          activePass = index;
+          closeUp = index !== null;
+          passes.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+          const [start, end] = c.parkPasses[index] || [];
+          const path = closeUp ? c.shape.slice(start, end + 1) : c.shape;
+          casing.setLatLngs(path);
+          line.setLatLngs(path);
+          parkLine.setLatLngs(closeUp ? path : []);
+          overlay();
+          drawArrows();
+        }
+        passes.forEach((button, i) => button.onclick = () => showPass(activePass === i ? null : i));
         parkZoom.onclick = () => {
           closeUp = !closeUp;
           parkZoom.textContent = closeUp ? 'Whole route' : 'Zoom to Wilder';
@@ -522,7 +539,7 @@
           map.invalidateSize({animate: false});
           const bounds = L.latLngBounds((closeUp ? parkLine : leg ? focusLine : line).getLatLngs());
           if (!closeUp && c !== current && !ghost.isEmpty()) bounds.extend(ghost.getBounds());
-          map.fitBounds(bounds, { padding: [28, 28], maxZoom: 17, animate: false });
+          map.fitBounds(bounds, { padding: [28, 28], maxZoom: activePass !== null ? 19 : 17, animate: false });
         };
         fitCourse();
         new ResizeObserver(() => {
@@ -591,7 +608,7 @@
         function drawArrows() {
           arrows.clearLayers();
           var gap = 45;
-          const path = leg ? segments[leg - 1] : c.shape;
+          const path = leg ? segments[leg - 1] : line.getLatLngs();
           for (var j = 1; j < path.length; j++) {
             var from = map.latLngToLayerPoint(path[j - 1]);
             var delta = map.latLngToLayerPoint(path[j]).subtract(from);
@@ -612,12 +629,16 @@
         const proposal = document.getElementById('proposal');
         const picker = document.querySelectorAll('[data-route]');
         function overlay() {
-          ghost.setLatLngs(c !== current && compare.checked ? current.shape : []);
+          ghost.setLatLngs(c !== current && activePass === null && compare.checked ? current.shape : []);
           fitCourse();
         }
-        compare.onchange = overlay;
+        compare.onchange = () => activePass === null ? overlay() : showPass(null);
+        let comparePreference = compare.checked;
         selectCourse = key => {
           if (!Object.hasOwn(current.alternatives, key)) key = 'claremont';
+          const figure = key === 'eight';
+          if (c !== current.alternatives.eight) comparePreference = compare.checked;
+          compare.checked = figure ? false : comparePreference;
           c = current.alternatives[key] || current;
           const live = c === current;
           picker.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.route === key));
@@ -636,9 +657,14 @@
           closeUp = false;
           crossingCheck.remove();
           if (c.checkPoint) crossingCheck.setLatLng(c.checkPoint).addTo(map);
-          parkZoom.hidden = !c.parkPasses;
+          activePass = null;
+          passes.forEach(button => {
+            button.hidden = !figure;
+            button.setAttribute('aria-pressed', false);
+          });
+          parkZoom.hidden = figure || !c.parkPasses;
           parkZoom.textContent = 'Zoom to Wilder';
-          parkLine.setLatLngs((c.parkPasses || []).map(([start,end]) => c.shape.slice(start,end+1)));
+          parkLine.setLatLngs(figure ? [] : (c.parkPasses || []).map(([start,end]) => c.shape.slice(start,end+1)));
           casing.setLatLngs(c.shape);
           line.setLatLngs(c.shape);
           refreshMarkers();

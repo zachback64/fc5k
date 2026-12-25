@@ -67,6 +67,9 @@ class RSVPTest(unittest.TestCase):
         self.assertEqual(changed['choice'], 'wilder')
         self.assertEqual(changed['totals']['arthur'], 1)
         self.assertEqual(self.request(url, cookie=second)[1]['choice'], 'arthur')
+        changed = self.request(url, {'course':'eight'}, first)[1]
+        self.assertEqual(changed['totals']['eight'], 1)
+        self.assertEqual(changed['totals']['wilder'], 0)
         removed = self.request(url, {'course':''}, first)[1]
         self.assertIsNone(removed['choice'])
         self.assertEqual(sum(removed['totals'].values()), 1)
@@ -85,6 +88,7 @@ class RSVPTest(unittest.TestCase):
         self.assertEqual(set(result['comments'][0]), {'nickname','message','id','created_at'})
         self.assertEqual(result['comments'][0]['nickname'], 'Guest')
         self.assertFalse(self.request(url + '/wilder')[1]['comments'])
+        self.assertFalse(self.request(url + '/eight')[1]['comments'])
         self.assertEqual(self.request(url + '/remove', dict(created, owner='other'))[0], 403)
         self.assertEqual(self.request(url + '/remove', created)[0], 200)
         created = self.request(url, data)[1]

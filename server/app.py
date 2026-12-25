@@ -19,7 +19,7 @@ ORIGIN = os.environ.get('FC5K_ORIGIN', 'http://127.0.0.1:8766').rstrip('/')
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
 
-COURSES = ('claremont', 'arthur', 'wilder', 'chandler')
+COURSES = ('claremont', 'arthur', 'wilder', 'chandler', 'eight')
 
 
 class PostgresConnection:

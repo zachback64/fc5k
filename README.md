@@ -15,7 +15,7 @@ Public clubhouse site. Year eight was Ocho (2025). Next is FC5K IX on Monday, De
 The 2026 course follows Elmwood Terrace → Wilder Park → Claremont → Hagans → Winthrop → Grace → Alexander → Prospect → Park Avenue → Palmer along Glos Memorial Park → Marion → Kenmore. The mapped line in `data/course.json` measures 5.00 km. Leg endpoints overlap by one point. The legacy routing script only rebuilds the green workshop option.
 Gather 2pm (hot chocolate and schnapps). Gun at 3.
 
-The Map tab keeps Claremont as the current course. Proposed shapes live in the alternatives field of `data/course.json`. The links are `/#map/arthur`, `/#map/wilder` and `/#map/chandler`. Public comments are separate from invitations. The latest 100 per course appear in Comments. Authors can remove a comment in the browser that posted it. Hosts can sign in at /host and open Comments on any route to moderate it.
+The Map tab keeps Claremont as the current course. Proposed shapes live in the alternatives field of `data/course.json`. The links are `/#map/arthur`, `/#map/wilder`, `/#map/chandler` and `/#map/eight`. Public comments are separate from invitations. The latest 100 per course appear in Comments. Authors can remove a comment in the browser that posted it. Hosts can sign in at /host and open Comments on any route to moderate it.
 
 The course poll opens at `/#map/vote`. One changeable selection per browser cookie (90 days), independent of RSVP, with public totals and no automatic course change. The database stores the cookie hash and course key in `course_votes_ix`.
 
