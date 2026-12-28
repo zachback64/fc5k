@@ -19,7 +19,7 @@ ORIGIN = os.environ.get('FC5K_ORIGIN', 'http://127.0.0.1:8766').rstrip('/')
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
 
-COURSES = ('harbour', 'claremont', 'arthur', 'wilder', 'chandler', 'eight')
+COURSE = 'harbour'
 
 
 class PostgresConnection:
@@ -58,8 +58,6 @@ def initialize():
             notes TEXT NOT NULL DEFAULT '', updated_at INTEGER, created_at INTEGER NOT NULL)''')
         db.execute('CREATE TABLE IF NOT EXISTS merch_responses (invite_id TEXT PRIMARY KEY REFERENCES invites(id), payload TEXT NOT NULL, updated_at INTEGER NOT NULL)')
         db.execute('CREATE TABLE IF NOT EXISTS host_sessions (token_hash TEXT PRIMARY KEY, expires_at INTEGER NOT NULL)')
-        db.execute('''CREATE TABLE IF NOT EXISTS course_votes_ix (
-            voter_hash TEXT PRIMARY KEY, course TEXT NOT NULL)''')
         db.execute('''CREATE TABLE IF NOT EXISTS course_comments (
             id TEXT PRIMARY KEY, course TEXT NOT NULL, nickname TEXT NOT NULL,
             message TEXT NOT NULL, created_at BIGINT NOT NULL, owner_hash TEXT NOT NULL)''')
@@ -125,46 +123,11 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError('Expected an object.')
         return data
 
-    def voter(self):
-        jar = SimpleCookie()
-        jar.load(self.headers.get('Cookie', ''))
-        token = jar.get('fc5k_ix_voter')
-        return token.value if token and len(token.value) == 43 else None
-
-    def poll(self, choice=None):
-        token = self.voter()
-        cookie = None
-        if not token:
-            if choice is not None:
-                return self.send(400, {'error': 'Allow cookies and reopen the poll to vote.'})
-            token = secrets.token_urlsafe(32)
-            secure = '; Secure' if ORIGIN.startswith('https://') else ''
-            cookie = 'fc5k_ix_voter=' + token + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=7776000' + secure
-        voter = digest(token)
-        with connect() as db:
-            if choice == '':
-                db.execute('DELETE FROM course_votes_ix WHERE voter_hash=?', (voter,))
-            elif choice is not None:
-                db.execute("""INSERT INTO course_votes_ix (voter_hash,course) VALUES (?,?)
-                    ON CONFLICT(voter_hash) DO UPDATE SET course=excluded.course""", (voter, choice))
-            rows = db.execute("""SELECT course, COUNT(*) AS votes,
-                MAX(CASE WHEN voter_hash=? THEN 1 ELSE 0 END) AS mine
-                FROM course_votes_ix GROUP BY course""", (voter,)).fetchall()
-            totals = dict.fromkeys(COURSES, 0)
-            selected = None
-            for row in rows:
-                totals[row['course']] = row['votes']
-                if row['mine']:
-                    selected = row['course']
-        self.send(200, {'totals': totals, 'choice': selected}, cookie)
-
     def do_GET(self):
         path = urlparse(self.path).path
-        if path == '/api/votes':
-            return self.poll()
         if path.startswith('/api/comments/'):
             course = path[len('/api/comments/'):]
-            if course not in COURSES:
+            if course != COURSE:
                 return self.send(404, {'error': 'Unknown course.'})
             with connect() as db:
                 rows = db.execute('''SELECT id,nickname,message,created_at FROM course_comments
@@ -193,7 +156,6 @@ class Handler(BaseHTTPRequestHandler):
         files = {'/': 'index.html', '/index.html': 'index.html', '/history.html': 'history.html',
                  '/rsvp': 'rsvp.html', '/rsvp.html': 'rsvp.html', '/host': 'host.html',
                  '/style.css': 'style.css', '/logo.svg': 'logo.svg',
-                 '/assets/votes.js': 'assets/votes.js',
                  '/assets/comments.js': 'assets/comments.js',
                  '/assets/rsvp.js': 'assets/rsvp.js', '/assets/host.js': 'assets/host.js',
                  '/data/course.json': 'data/course.json', '/event.ics': 'event.ics'}
@@ -223,16 +185,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send(400, {'error': 'Please check the fields and try again.'})
 
     def post(self, path, data):
-        if path == '/api/votes':
-            choice = data.get('course')
-            if choice not in (*COURSES, ''):
-                raise ValueError()
-            if self.rate_limited('course-votes', 90, 300):
-                return self.send(429, {'error': 'Please wait a few minutes before voting again.'})
-            return self.poll(choice)
         if path == '/api/comments':
             course, nickname, message = data.get('course'), data.get('nickname', ''), data.get('message')
-            if course not in COURSES or not isinstance(nickname, str) or not isinstance(message, str):
+            if course != COURSE or not isinstance(nickname, str) or not isinstance(message, str):
                 raise ValueError()
             if not message.strip() or len(message) > 600 or len(nickname) > 32 or '\x00' in nickname + message:
                 raise ValueError()
