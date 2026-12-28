@@ -11,6 +11,11 @@
   },
   "routes": [
     {
+      "src": "/photos/public/((?:[0-9]{4}/|lore/)?[a-zA-Z0-9_-]+[.]jpg)",
+      "dest": "/photos/public/$1",
+      "headers": { "Cache-Control": "public, max-age=3600" }
+    },
+    {
       "src": "/(.*)",
       "dest": "/api/index.py?_route=$1"
     }
