@@ -35,8 +35,17 @@ function run({shape}) {
   for (let i=1;i<points.length;i++) dist.push(dist[i-1]+points[i-1].distanceTo(points[i]));
   const total = dist.at(-1);
   if (points.length !== turns.at(-1)[0]+1) throw Error('Course changed');
-  const map = L.map('map',{zoomControl:false,attributionControl:false,zoomAnimation:false,zoomSnap:0.5}).setView(points[0],17);
-  L.control.attribution({prefix:false}).addTo(map);
+  // A square large enough to cover every angle, even in landscape.
+  const surface=el('map'), frame=surface.parentElement;
+  function sizeMap(){
+    const side=Math.ceil(Math.hypot(frame.clientWidth,frame.clientHeight));
+    surface.style.width=surface.style.height=side+'px';
+  }
+  sizeMap();
+  const map=L.map(surface,{zoomControl:false,attributionControl:false,zoomAnimation:false,
+    dragging:false,touchZoom:false,boxZoom:false,keyboard:false,scrollWheelZoom:'center',
+    doubleClickZoom:'center',zoomSnap:0.5,minZoom:13}).setView(points[0],17);
+  new ResizeObserver(()=>{sizeMap();map.invalidateSize({animate:false})}).observe(frame);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri',maxZoom:19,updateWhenIdle:false}).addTo(map);
   const line = (color,weight)=>L.polyline([],{color,weight,interactive:false}).addTo(map);
   const trail = line('#796f72',5), edge = line('white',12), path = line('#eb3519',7);
@@ -56,7 +65,20 @@ function run({shape}) {
     el('message').hidden=!text;
     el('message').textContent=text;
   }
-  function render(m){
+  let bearing=null;
+  function orient(angle,snap=false){
+    // Take the short way across north. Counter-rotate the arrow with the map.
+    const delta=bearing===null ? 0 : angle-bearing-360*Math.round((angle-bearing)/360);
+    if(bearing!==null && !snap && Math.abs(delta)<3) return;
+    const instant=snap || bearing===null;
+    bearing=instant ? angle : bearing+delta;
+    const arrow=el('runner');
+    const transition=instant ? 'none' : 'transform '+(demo?100:420)+'ms linear';
+    surface.style.transition=arrow.style.transition=transition;
+    surface.style.transform='translate(-50%,-50%) rotate('+(-bearing)+'deg)';
+    arrow.style.transform='rotate('+bearing+'deg)';
+  }
+  function render(m,snap=false){
     metres=Math.min(total,Math.max(0,m));
     const finished=metres>=total;
     const [i,dir,name]=turns.find(([n])=>dist[n]>metres) || turns.at(-1);
@@ -78,16 +100,38 @@ function run({shape}) {
     edge.setLatLngs(route); path.setLatLngs(route);
     target.setLatLng(points[i]);
     dot.setLatLng(position||here);
-    const angle=heading??Math.atan2((ahead.lng-here.lng)*0.745,ahead.lat-here.lat)*180/Math.PI;
-    el('runner').style.transform='rotate('+angle+'deg)';
+    const behind=at(Math.max(0,metres-6));
+    const angle=heading??Math.atan2((ahead.lng-behind.lng)*0.745,ahead.lat-behind.lat)*180/Math.PI;
     if(follow){
+      orient(angle,snap);
       const zoom=map.getZoom();
       map.setView(position||here,zoom,{animate:false});
     }
   }
-  map.on('dragstart',()=>{
-    follow=false;el('center').hidden=false;
-  });
+  // Leaflet assumes north-up drag coordinates. Undo the rotation for manual pans.
+  const fingers=new Map();
+  const span=()=>{const [a,b]=fingers.values();return a.distanceTo(b)};
+  let pinchZoom,pinchSpan;
+  surface.onpointerdown=e=>{
+    if(e.button!==0) return;
+    surface.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId,L.point(e.clientX,e.clientY));
+    if(fingers.size===2){pinchZoom=map.getZoom();pinchSpan=Math.max(1,span())}
+  };
+  surface.onlostpointercapture=e=>fingers.delete(e.pointerId);
+  surface.onpointermove=e=>{
+    const old=fingers.get(e.pointerId);
+    if(!old) return;
+    const point=L.point(e.clientX,e.clientY);
+    fingers.set(e.pointerId,point);
+    if(fingers.size===2){
+      map.setZoom(pinchZoom+Math.log2(Math.max(1,span())/pinchSpan),{animate:false});
+    }else if(fingers.size===1){
+      follow=false;el('center').hidden=false;
+      const {x,y}=old.subtract(point), r=bearing*Math.PI/180;
+      map.panBy([x*Math.cos(r)-y*Math.sin(r),x*Math.sin(r)+y*Math.cos(r)],{animate:false});
+    }
+  };
   el('center').onclick=()=>{follow=true;el('center').hidden=true;render(metres)};
   render(0);
   if(demo){
@@ -98,11 +142,11 @@ function run({shape}) {
       el('play').textContent=on?'Pause':metres>=total?'Replay':'Play';
     }
     function move(m){
-      follow=true;el('center').hidden=true;render(m);play(false);
+      follow=true;el('center').hidden=true;render(m,true);play(false);
     }
     el('seek').oninput=e=>move(+e.target.value);
     for(const [id,i] of [['first',44],['second',128],['glos',163]]) el(id).onclick=()=>move(dist[i]-65);
-    el('play').onclick=()=>{if(metres>=total) render(0);play(!playing)};
+    el('play').onclick=()=>{if(metres>=total) render(0,true);play(!playing)};
     setInterval(()=>{
       if(!playing || document.hidden) return;
       const now=performance.now();
@@ -167,15 +211,20 @@ function run({shape}) {
     lastFix=Date.now();
     if(coords.accuracy>45){message('Weak GPS · Progress paused');return}
     const loc=L.latLng(coords.latitude,coords.longitude);
+    // Hold steady at a stop. Fall back to the course when a phone omits heading.
+    if(coords.speed==null || coords.speed>=0.7){
+      heading=Number.isFinite(coords.heading) && coords.heading>=0 && coords.heading<360 ? coords.heading : null;
+    }else if(bearing!==null) heading=bearing;
     const nearest=match(loc);
     if(!nearest || nearest.gap>Math.max(32,coords.accuracy)){
       message(metres<10?'Start on Kenmore at the house':'Off route · Check the map');
       position=loc;
       dot.setLatLng(loc);
+      if(follow && heading!==null) orient(heading);
       if(follow && loc.distanceTo(at(metres))<250) map.panTo(loc,{animate:false});
       return;
     }
-    position=loc;heading=Number.isFinite(coords.heading)?coords.heading:null;
+    position=loc;
     message('');
     lastProgress=Date.now();
     const m=Math.max(metres,nearest.m);

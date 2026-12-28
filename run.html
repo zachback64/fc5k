@@ -18,7 +18,9 @@ button{border:0;background:#692734;border-radius:12px;padding:0 14px}button:acti
 #cue{display:flex;gap:14px;align-items:center;padding:6px 0 15px}#arrow{background:#fff4e4;color:#340a12;border-radius:16px;width:clamp(64px,18vw,92px);aspect-ratio:1;flex:none;display:grid;place-items:center}#arrow svg{width:73%}
 #distance{font-size:clamp(1.9rem,8vw,3rem);font-weight:850;line-height:1.06;font-variant-numeric:tabular-nums}
 #street{font-weight:700;font-size:clamp(1.2rem,5.5vw,1.6rem);line-height:1.12;margin-top:3px}
-main{flex:1;min-height:150px;position:relative;isolation:isolate}#map{height:100%;background:#f1e9df}
+main{flex:1;min-height:150px;position:relative;isolation:isolate;overflow:hidden;background:#f1e9df}
+#map{position:absolute;top:50%;left:50%;touch-action:none;will-change:transform}
+#credit{position:absolute;bottom:0;right:0;background:#fffc;color:#222;font-size:12px;padding:1px 5px}
 #center{position:absolute;bottom:24px;right:14px;z-index:800;background:#340a12;box-shadow:0 2px 12px #0004}
 #message{position:absolute;z-index:800;top:10px;left:50%;transform:translateX(-50%);background:#fff6e9;color:#340a12;border-radius:12px;padding:9px 14px;text-align:center;font-weight:700;max-width:94%;width:max-content;box-shadow:0 2px 10px #0003}
 #progress{height:6px;border-radius:10px;background:#773440;margin:10px 0 4px;overflow:hidden}#bar{background:#ff6144;height:100%;width:0}
@@ -26,7 +28,7 @@ main{flex:1;min-height:150px;position:relative;isolation:isolate}#map{height:100
 #demo button{flex:1;padding:0 5px;font-size:14px}#play,#start{background:#fff5e8;color:#340a12}#demo{margin-top:4px}input{display:block;width:100%;margin:0;height:38px;accent-color:#ff6545}
 #help{line-height:1.4;font-size:14px;color:#f4cfc5;margin:6px 0}#start{flex:1}
 #runner{width:26px;height:26px;background:#1959e7;border-radius:50%;border:4px solid white;box-shadow:0 0 0 8px #245ae733,0 1px 9px #14225f88}
-#runner:after{content:'';position:absolute;left:5px;top:-15px;border:8px solid transparent;border-bottom:12px solid #1959e7;border-top:0}
+#runner:after{content:'';position:absolute;left:1px;top:-15px;border:8px solid transparent;border-bottom:12px solid #1959e7;border-top:0}
 @media(max-height:540px){#arrow{width:44px}#cue{padding:0 0 6px}#distance,#street{font-size:18px;display:inline;margin-right:8px}footer{padding-block:4px}#done{font-size:16px}}
 </style>
 <header>
@@ -34,7 +36,7 @@ main{flex:1;min-height:150px;position:relative;isolation:isolate}#map{height:100
 <div id="cue"><div id="arrow"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="symbol" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div><div id="distance">FC5K IX</div><div id="street" aria-live="polite">Loading course…</div></div></div>
 </header>
-<main><div id="map" aria-label="Race map, north up"></div><div id="message" hidden></div><button id="center" hidden>Recenter</button></main>
+<main><div id="map" aria-label="Race map, direction of travel up"></div><span id="credit">© Esri</span><div id="message" hidden></div><button id="center" hidden>Recenter</button></main>
 <footer>
 <div class="row"><span id="done">0.00 km</span><span id="left"></span></div>
 <div id="progress"><div id="bar"></div></div>
@@ -48,5 +50,5 @@ main{flex:1;min-height:150px;position:relative;isolation:isolate}#map{height:100
 </div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="/assets/run.js"></script>
+<script src="/assets/run.js?v=2"></script>
 </html>
