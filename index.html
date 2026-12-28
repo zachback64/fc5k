@@ -54,14 +54,15 @@
   <section id="view-map" role="tabpanel" aria-labelledby="tab-map" hidden>
       <div class="mapwrap">
         <div class="course-picker" role="group" aria-label="Compare courses">
-          <button data-route="claremont" aria-pressed="true">Current</button>
+          <button data-route="harbour" aria-pressed="true">Current</button>
+          <button data-route="claremont">Claremont</button>
           <button data-route="arthur">A · Arthur</button>
           <button data-route="wilder">B · Wilder twice</button>
           <button data-route="chandler">C · Chandler</button>
           <button data-route="eight">D · Figure eight</button>
         </div>
         <div class="course-meta">
-          <span id="rail" aria-live="polite">Claremont loop</span>
+          <span id="rail" aria-live="polite">Harbour Terrace figure eight</span>
           <button id="vote-open" aria-haspopup="dialog">Vote</button>
           <button id="discuss" disabled>Comments</button>
         </div>
@@ -84,13 +85,13 @@
     <div class="pager directions" aria-label="Route directions">
       <button type="button" aria-label="Previous direction">←</button>
       <div aria-live="polite">
-        <p><b>Claremont loop.</b> Start and finish at <a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a>. Use the arrows for directions.</p>
-        <p hidden><b>1 of 6 · Elmwood Terrace.</b> Head south on Kenmore. Turn right on Adelia, then right on York. Go about 65 m north and cross York at Elmwood Terrace. Wait for a clear crossing. Follow Elmwood west, turn right on Cottage Hill and cross Church.</p>
-        <p hidden><b>2 of 6 · Wilder Park.</b> Continue north on Cottage Hill to Arthur. Turn left into Wilder Park. Follow the path as it bends south, then turn right around the south side of Wilder Mansion. Turn left on Prospect toward Church.</p>
-        <p hidden><b>3 of 6 · Claremont and Winthrop.</b> Cross Prospect and Church at the corner. Head south on Prospect, then right on Claremont, left on Hagans and right on Winthrop.</p>
-        <p hidden><b>4 of 6 · Around campus.</b> Turn right on Grace. Turn right on Alexander and continue past the stadium. Turn left on Prospect and head north to Park Avenue.</p>
-        <p hidden><b>5 of 6 · Park Avenue.</b> Turn right on Park Avenue. Cross York and take the bridge over Palmer Drive.</p>
-        <p hidden><b>6 of 6 · Glos and home.</b> Just past the bridge, turn right. Follow the sidewalk along the west edge of Glos Memorial Park. Turn left on Marion, then right on Kenmore to finish where you started.</p>
+        <p><b>Harbour Terrace figure eight.</b> Start and finish at <a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a>. Use the arrows for directions.</p>
+        <p hidden><b>1 of 6 · Harbour Terrace.</b> Head south on Kenmore. Right on Adelia, left on York, right on Harbour Terrace. Turn right on Cottage Hill and cross Church into Wilder Park.</p>
+        <p hidden><b>2 of 6 · Wilder to Alexander.</b> Take the southeast diagonal past the conservatory. Cross the short grass gap to the path along the east and north edges of the lot. Head north past the mansion on the lawn side. At the fork, bear left to Prospect. Turn right to Alexander.</p>
+        <p hidden><b>3 of 6 · Alexander to Winthrop.</b> Turn left on Alexander and follow it past the stadium. Turn left on Grace and continue to Winthrop.</p>
+        <p hidden><b>4 of 6 · Back to Wilder.</b> Turn left on Winthrop and follow it all the way to Prospect. Turn left and head north to Church. Reenter Wilder at the southwest corner.</p>
+        <p hidden><b>5 of 6 · Wilder to Virginia.</b> Follow the garden path along the west side of the conservatory. Watch for cars at the curved drive. Rejoin the lawn path just south of the mansion. This time bear right at the fork toward Virginia.</p>
+        <p hidden><b>6 of 6 · Home via Marion.</b> Cross Cottage Hill and follow Virginia east. Turn right on York, left on Palmer, then right on Marion. Turn right on Kenmore and finish where you started.</p>
       </div>
       <button type="button" aria-label="Next direction">→</button>
     </div>
@@ -512,6 +513,12 @@
         const passes = document.querySelectorAll('[data-pass]');
         let closeUp = false, activePass = null;
         function showPass(index) {
+          if (c === current && index !== null) {
+            leg = index === 0 ? 2 : 5;
+            instructions.forEach((entry, i) => entry.hidden = i !== leg);
+            focusLine.setLatLngs([]);
+            line.setStyle({color:'#ff1e00', weight:5});
+          }
           activePass = index;
           closeUp = index !== null;
           passes.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
@@ -523,13 +530,20 @@
           overlay();
           drawArrows();
         }
-        passes.forEach((button, i) => button.onclick = () => showPass(activePass === i ? null : i));
+        passes.forEach((button, i) => button.onclick = () => {
+          if (activePass === i && c === current) {
+            leg = 0;
+            instructions.forEach((entry, j) => entry.hidden = j !== 0);
+          }
+          showPass(activePass === i ? null : i);
+        });
         parkZoom.onclick = () => {
           closeUp = !closeUp;
           parkZoom.textContent = closeUp ? 'Whole route' : 'Zoom to Wilder';
           fitCourse();
         };
         highlightLeg = () => {
+          if (activePass !== null) showPass(null);
           focusLine.setLatLngs(leg ? segments[leg - 1] : []);
           line.setStyle({color: leg ? '#674850' : '#ff1e00', weight: leg ? 3 : 5});
           fitCourse();
@@ -570,10 +584,10 @@
         gpx.hidden = false;
         gpx.onclick = function () {
           var points = c.shape.map(function (p) { return '<trkpt lat="' + p[0] + '" lon="' + p[1] + '"/>'; });
-          var xml = '<gpx version="1.1" creator="FC5K" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>FC5K Claremont 2026</name><trkseg>' + points.join('') + '</trkseg></trk></gpx>';
+          var xml = '<gpx version="1.1" creator="FC5K" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>FC5K Harbour Terrace 2026</name><trkseg>' + points.join('') + '</trkseg></trk></gpx>';
           var link = document.createElement('a');
           link.href = URL.createObjectURL(new Blob([xml], { type: 'application/gpx+xml' }));
-          link.download = 'FC5K-Claremont-2026.gpx';
+          link.download = 'FC5K-Harbour-Terrace-2026.gpx';
           link.click();
           setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
         };
@@ -595,7 +609,7 @@
           const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
           const left = Math.min(...xs) - 65, top = Math.min(...ys) - 65;
           const box = [left, top, Math.max(...xs) - left + 65, Math.max(...ys) - top + 65];
-          sheet.innerHTML = '<h1>FC5K IX · Claremont loop</h1><p>Monday, December 28, 2026 · 3 pm · 238 S Kenmore Ave, Elmhurst, IL</p>' +
+          sheet.innerHTML = '<h1>FC5K IX · Harbour Terrace figure eight</h1><p>Monday, December 28, 2026 · 3 pm · 238 S Kenmore Ave, Elmhurst, IL</p>' +
             '<svg viewBox="' + box.join(' ') + '" aria-label="Course diagram, north up">' +
             '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#48131e" stroke-width="9" stroke-linejoin="round"/>' +
             segments.map((points, i) => {
@@ -608,7 +622,7 @@
         function drawArrows() {
           arrows.clearLayers();
           var gap = 45;
-          const path = leg ? segments[leg - 1] : line.getLatLngs();
+          const path = leg && activePass === null ? segments[leg - 1] : line.getLatLngs();
           for (var j = 1; j < path.length; j++) {
             var from = map.latLngToLayerPoint(path[j - 1]);
             var delta = map.latLngToLayerPoint(path[j]).subtract(from);
@@ -635,7 +649,7 @@
         compare.onchange = () => activePass === null ? overlay() : showPass(null);
         let comparePreference = compare.checked;
         selectCourse = key => {
-          if (!Object.hasOwn(current.alternatives, key)) key = 'claremont';
+          if (!Object.hasOwn(current.alternatives, key)) key = 'harbour';
           const figure = key === 'eight';
           if (c !== current.alternatives.eight) comparePreference = compare.checked;
           compare.checked = figure ? false : comparePreference;
@@ -649,8 +663,8 @@
             proposal.querySelector('b').textContent = c.name + ' · Proposed.';
             proposal.querySelector('span').textContent = c.desc;
           }
-          const rail = live ? 553 : c.rail;
-          document.getElementById('rail').textContent = (live ? 'Current' : 'Proposed') + ' · ' +
+          const rail = c.rail;
+          document.getElementById('rail').textContent = live ? 'Harbour Terrace · Figure eight' : 'Proposed · ' +
             (rail ? rail + ' m by the tracks' : 'No stretch by the tracks');
           leg = 0;
           instructions.forEach((entry, i) => entry.hidden = i !== 0);
@@ -658,23 +672,24 @@
           crossingCheck.remove();
           if (c.checkPoint) crossingCheck.setLatLng(c.checkPoint).addTo(map);
           activePass = null;
-          passes.forEach(button => {
-            button.hidden = !figure;
+          passes.forEach((button, i) => {
+            button.hidden = !figure && !live;
+            button.textContent = (live ? ['1 · Alexander', '2 · Virginia'] : ['1 · To quad', '2 · To Arthur'])[i];
             button.setAttribute('aria-pressed', false);
           });
-          parkZoom.hidden = figure || !c.parkPasses;
+          parkZoom.hidden = live || figure || !c.parkPasses;
           parkZoom.textContent = 'Zoom to Wilder';
-          parkLine.setLatLngs(figure ? [] : (c.parkPasses || []).map(([start,end]) => c.shape.slice(start,end+1)));
+          parkLine.setLatLngs(live || figure ? [] : (c.parkPasses || []).map(([start,end]) => c.shape.slice(start,end+1)));
           casing.setLatLngs(c.shape);
           line.setLatLngs(c.shape);
           refreshMarkers();
           overlay();
           highlightLeg();
-          setDiscussion(key, live ? 'Claremont loop' : c.name);
+          setDiscussion(key, live ? 'Harbour Terrace figure eight' : c.name);
         };
         picker.forEach(btn => btn.onclick = () => {
           const key = btn.dataset.route;
-          history.replaceState(null, '', key === 'claremont' ? '#map' : '#map/' + key);
+          history.replaceState(null, '', key === 'harbour' ? '#map' : '#map/' + key);
           selectCourse(key);
         });
         selectCourse(location.hash.split('/')[1]);

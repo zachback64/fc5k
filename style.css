@@ -672,7 +672,7 @@ body.nine:not(.noscroll) { overflow: auto; }
 }
 
 /* Course comparison and public discussion */
-.course-picker { display:grid; grid-template-columns:repeat(5,1fr); gap:3px; padding:4px; border-radius:12px; background:#20070c; }
+.course-picker { display:grid; grid-template-columns:repeat(6,1fr); gap:3px; padding:4px; border-radius:12px; background:#20070c; }
 .nine .course-picker button { min-height:42px; padding:.3rem; border-radius:8px; font-weight:600; font-size:clamp(.8rem,1.4vw,1rem); }
 .course-meta,.thread-top,.thread-actions { display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
 .course-meta { padding:.4rem 0; color:var(--mute); font-size:.93rem; }
@@ -697,7 +697,6 @@ body.nine:not(.noscroll) { overflow: auto; }
 #posts button { text-decoration:underline; padding:.35rem 0; font-size:.86rem; }
 @media(max-width:550px) {
   .course-picker { grid-template-columns:1fr 1fr; }
-  .course-picker [data-route="claremont"] { grid-column:1/-1; }
   .nine .course-picker button { min-height:36px; }
   .course-meta { font-size:.8rem; }
   .nine #discuss { padding:.45rem .65rem; }
