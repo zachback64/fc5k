@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="FC5K IX race poster on a red BMW M3">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body class="nine">
@@ -31,6 +31,7 @@
   </header>
   <main>
   <section id="view-race" role="tabpanel" aria-labelledby="tab-race">
+    <div class="run-links"><a href="/run">Race mode ↗</a><a href="/run?demo">Simulate run</a></div>
     <div class="flyer">
     <img src="photos/public/fc5k-ix.jpg" width="1000" height="1414" referrerpolicy="no-referrer" fetchpriority="high" alt="FC5K IX poster on a red M3">
     <div class="invite-copy">
@@ -54,7 +55,7 @@
   <section id="view-map" role="tabpanel" aria-labelledby="tab-map" hidden>
       <div class="mapwrap">
         <div class="course-meta">
-          <span id="rail" aria-live="polite">Church and Glos figure eight</span>
+          <a href="/run" class="run-link">Race mode ↗</a><a href="/run?demo" class="run-demo">Simulate run</a>
           <button id="discuss" disabled>Comments</button>
         </div>
         <div id="map" class="map" aria-label="Course map"></div>

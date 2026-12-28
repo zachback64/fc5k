@@ -153,7 +153,8 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             return
         # Explicit allowlist: never serve source, databases, or the old private archive.
-        files = {'/': 'index.html', '/index.html': 'index.html', '/history.html': 'history.html',
+        files = {'/run': 'run.html', '/assets/run.js': 'assets/run.js',
+                 '/': 'index.html', '/index.html': 'index.html', '/history.html': 'history.html',
                  '/rsvp': 'rsvp.html', '/rsvp.html': 'rsvp.html', '/host': 'host.html',
                  '/style.css': 'style.css', '/logo.svg': 'logo.svg',
                  '/assets/comments.js': 'assets/comments.js',

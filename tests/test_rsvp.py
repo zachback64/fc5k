@@ -59,6 +59,16 @@ class RSVPTest(unittest.TestCase):
         self.assertNotIn('alternatives', course)
         self.assertEqual(course['shape'][0], course['shape'][-1])
 
+    def test_race_mode(self):
+        for path in ('/run', '/run?demo'):
+            status, body, _ = self.request(path)
+            self.assertEqual(status, 200)
+            self.assertIn(b'/assets/run.js', body)
+        self.assertEqual(self.request('/assets/run.js')[0], 200)
+        shape = self.request('/data/course.json')[1]['shape']
+        self.assertEqual(len(shape), 201)
+        self.assertEqual(shape[44], shape[128])
+
     def test_course_comments(self):
         url = '/api/comments'
         data = {'course': 'glos', 'nickname': ' Guest ', 'message': 'Great loop'}

@@ -5,7 +5,7 @@
   "outputDirectory": ".",
   "functions": {
     "api/index.py": {
-      "includeFiles": "{server/**,index.html,history.html,rsvp.html,host.html,style.css,logo.svg,event.ics,assets/**,data/course.json,photos/public/**}",
+      "includeFiles": "{server/**,index.html,run.html,history.html,rsvp.html,host.html,style.css,logo.svg,event.ics,assets/**,data/course.json,photos/public/**}",
       "maxDuration": 30
     }
   },

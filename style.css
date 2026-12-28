@@ -707,3 +707,12 @@ body.nine:not(.noscroll) { overflow: auto; }
   .nine #discuss { padding:.45rem .6rem; }
   .nine #view-map .mapwrap:not(.full) { min-height:24rem; }
 }
+
+.nine #view-race { flex-direction:column; }
+.run-links { flex:none; display:flex; gap:12px; margin-bottom:12px; }
+.nine .run-links a, .nine .course-meta a { display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--ink); text-decoration:none; min-height:44px; border-radius:10px; }
+.nine .run-links a { flex:1; background:#601e2b; }
+.nine .run-links a:first-child, .nine .course-meta .run-link { background:var(--ink); color:var(--bg); }
+.nine .course-meta .run-link { padding:0 .6rem; }
+.nine .run-links a:hover,.nine .course-meta a:hover { background:#ff573e; color:#23070b; }
+@media(max-width:365px){.nine .course-meta{font-size:.76rem}.nine .course-meta .run-link{padding:0 .35rem}}
