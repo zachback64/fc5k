@@ -54,7 +54,7 @@
   <section id="view-map" role="tabpanel" aria-labelledby="tab-map" hidden>
       <div class="mapwrap">
         <div class="course-meta">
-          <span id="rail" aria-live="polite">Harbour Terrace figure eight</span>
+          <span id="rail" aria-live="polite">Church and Glos figure eight</span>
           <button id="discuss" disabled>Comments</button>
         </div>
         <div id="map" class="map" aria-label="Course map"></div>
@@ -72,13 +72,14 @@
     <div class="pager directions" aria-label="Route directions">
       <button type="button" aria-label="Previous direction">←</button>
       <div aria-live="polite">
-        <p><b>Harbour Terrace figure eight.</b> Start and finish at <a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a>. Use the arrows for directions.</p>
-        <p hidden><b>1 of 6 · Harbour Terrace.</b> Head south on Kenmore. Right on Adelia, left on York, right on Harbour Terrace. Turn right on Cottage Hill and cross Church into Wilder Park.</p>
-        <p hidden><b>2 of 6 · Wilder to Alexander.</b> Take the southeast diagonal past the conservatory. Cross the short grass gap to the path along the east and north edges of the lot. Head north past the mansion on the lawn side. At the fork, bear left to Prospect. Turn right to Alexander.</p>
-        <p hidden><b>3 of 6 · Alexander to Winthrop.</b> Turn left on Alexander and follow it past the stadium. Turn left on Grace and continue to Winthrop.</p>
-        <p hidden><b>4 of 6 · Back to Wilder.</b> Turn left on Winthrop and follow it all the way to Prospect. Turn left and head north to Church. Reenter Wilder at the southwest corner.</p>
-        <p hidden><b>5 of 6 · Wilder to Virginia.</b> Follow the garden path along the west side of the conservatory. Watch for cars at the curved drive. Rejoin the lawn path just south of the mansion. This time bear right at the fork toward Virginia.</p>
-        <p hidden><b>6 of 6 · Home via Marion.</b> Cross Cottage Hill and follow Virginia east. Turn right on York, left on Palmer, then right on Marion. Turn right on Kenmore and finish where you started.</p>
+        <p><b>Church and Glos figure eight.</b> Start and finish at <a href="https://www.google.com/maps/dir/?api=1&amp;destination=238+S+Kenmore+Ave%2C+Elmhurst%2C+IL">238 S Kenmore Ave</a>. Use the arrows for directions.</p>
+        <p hidden><b>1 of 7 · Church to Wilder.</b> Head north on Kenmore and turn left on Church. Cross York and continue west to Cottage Hill. Enter Wilder Park at the southeast corner.</p>
+        <p hidden><b>2 of 7 · Wilder to Alexander.</b> Take the southeast diagonal past the conservatory. Cross the short grass gap to the path along the east and north edges of the lot. Head north past the mansion on the lawn side. At the fork, bear left to Prospect. Turn right to Alexander.</p>
+        <p hidden><b>3 of 7 · Alexander to Winthrop.</b> Turn left on Alexander and follow it past the stadium. Turn left on Grace and continue to Winthrop.</p>
+        <p hidden><b>4 of 7 · Back to Wilder.</b> Turn left on Winthrop and follow it all the way to Prospect. Turn left and head north to Church. Reenter Wilder at the southwest corner.</p>
+        <p hidden><b>5 of 7 · Wilder to Virginia.</b> Follow the garden path along the west side of the conservatory. Watch for cars at the curved drive. Rejoin the lawn path just south of the mansion. This time bear right at the fork toward Virginia.</p>
+        <p hidden><b>6 of 7 · Park Avenue bridge.</b> At Virginia, turn left on Cottage Hill. Turn right on Park Avenue, cross York and take the bridge over Palmer Drive.</p>
+        <p hidden><b>7 of 7 · Glos and home.</b> Just past the bridge, turn right into Glos Memorial Park. Follow the path south past the memorial to Marion. Turn left on Marion, then right on Kenmore. Keep going past Church to the finish.</p>
       </div>
       <button type="button" aria-label="Next direction">→</button>
     </div>
@@ -545,10 +546,10 @@
         gpx.hidden = false;
         gpx.onclick = function () {
           var points = c.shape.map(function (p) { return '<trkpt lat="' + p[0] + '" lon="' + p[1] + '"/>'; });
-          var xml = '<gpx version="1.1" creator="FC5K" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>FC5K Harbour Terrace 2026</name><trkseg>' + points.join('') + '</trkseg></trk></gpx>';
+          var xml = '<gpx version="1.1" creator="FC5K" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>FC5K Church and Glos 2026</name><trkseg>' + points.join('') + '</trkseg></trk></gpx>';
           var link = document.createElement('a');
           link.href = URL.createObjectURL(new Blob([xml], { type: 'application/gpx+xml' }));
-          link.download = 'FC5K-Harbour-Terrace-2026.gpx';
+          link.download = 'FC5K-Church-Glos-2026.gpx';
           link.click();
           setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
         };
@@ -563,7 +564,7 @@
           const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
           const left = Math.min(...xs) - 65, top = Math.min(...ys) - 65;
           const box = [left, top, Math.max(...xs) - left + 65, Math.max(...ys) - top + 65];
-          sheet.innerHTML = '<h1>FC5K IX · Harbour Terrace figure eight</h1><p>Monday, December 28, 2026 · 3 pm · 238 S Kenmore Ave, Elmhurst, IL</p>' +
+          sheet.innerHTML = '<h1>FC5K IX · Church and Glos figure eight</h1><p>Monday, December 28, 2026 · 3 pm · 238 S Kenmore Ave, Elmhurst, IL</p>' +
             '<svg viewBox="' + box.join(' ') + '" aria-label="Course diagram, north up">' +
             '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#48131e" stroke-width="9" stroke-linejoin="round"/>' +
             segments.map((points, i) => {
@@ -596,7 +597,7 @@
         passes.forEach(button => button.hidden = false);
         refreshMarkers();
         highlightLeg();
-        setDiscussion('harbour', 'Harbour Terrace figure eight');
+        setDiscussion('glos', 'Church and Glos figure eight');
         var satBtn = document.getElementById('satBtn'), onSat = false;
         satBtn.onclick = function () {
           onSat = !onSat;

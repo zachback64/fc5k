@@ -53,7 +53,7 @@ class RSVPTest(unittest.TestCase):
     def test_only_selected_course_is_public(self):
         for path in ('/api/votes', '/assets/votes.js', '/api/comments/eight'):
             self.assertEqual(self.request(path)[0], 404)
-        self.assertEqual(self.request('/api/votes', {'course': 'harbour'})[0], 404)
+        self.assertEqual(self.request('/api/votes', {'course': 'glos'})[0], 404)
         self.assertEqual(self.request('/api/comments', {'course': 'arthur', 'message': 'Old route'})[0], 400)
         course = self.request('/data/course.json')[1]
         self.assertNotIn('alternatives', course)
@@ -61,13 +61,13 @@ class RSVPTest(unittest.TestCase):
 
     def test_course_comments(self):
         url = '/api/comments'
-        data = {'course': 'harbour', 'nickname': ' Guest ', 'message': 'Great loop'}
+        data = {'course': 'glos', 'nickname': ' Guest ', 'message': 'Great loop'}
         for change in [{'message': ' '}, {'message': 'x'*601}, {'nickname': 'x'*33}, {'course': 'other'}]:
             self.assertEqual(self.request(url, dict(data, **change))[0], 400)
         self.assertEqual(self.request(url, data, origin='https://example.com')[0], 403)
         code, created, _ = self.request(url, data)
         self.assertEqual(code, 201)
-        result = self.request(url + '/harbour')[1]
+        result = self.request(url + '/glos')[1]
         self.assertFalse(result['host'])
         self.assertEqual(set(result['comments'][0]), {'nickname','message','id','created_at'})
         self.assertEqual(result['comments'][0]['nickname'], 'Guest')
@@ -75,9 +75,9 @@ class RSVPTest(unittest.TestCase):
         self.assertEqual(self.request(url + '/remove', created)[0], 200)
         created = self.request(url, data)[1]
         cookie = self.login()
-        self.assertTrue(self.request(url + '/harbour', cookie=cookie)[1]['host'])
+        self.assertTrue(self.request(url + '/glos', cookie=cookie)[1]['host'])
         self.assertEqual(self.request(url + '/remove', {'id': created['id']}, cookie)[0], 200)
-        self.assertFalse(self.request(url + '/harbour')[1]['comments'])
+        self.assertFalse(self.request(url + '/glos')[1]['comments'])
 
     def test_invitation_lifecycle(self):
         cookie = self.login()

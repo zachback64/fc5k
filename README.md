@@ -12,10 +12,10 @@ Repo: [github.com/zachback64/fc5k](https://github.com/zachback64/fc5k)
 
 Public clubhouse site. Year eight was Ocho (2025). Next is FC5K IX on Monday, December 28, 2026.
 
-The 2026 Harbour Terrace figure eight follows Kenmore → Adelia → York → Harbour Terrace → Cottage Hill → Wilder → Alexander → Grace → Winthrop → Prospect → Wilder → Virginia → York → Palmer → Marion → Kenmore. Both passes share the lawn path east of the mansion. The mapped course is 4.99 km. The two short connections by the conservatory are straight approximations. Leg endpoints overlap by one point. The legacy routing script only rebuilds the green workshop option.
+The 2026 Church and Glos figure eight follows Kenmore → Church → Cottage Hill → Wilder → Alexander → Grace → Winthrop → Prospect → Wilder → Cottage Hill → Park Avenue → Glos Memorial Park → Marion → Kenmore. Both passes share the lawn path east of the mansion. The mapped course is 5.01 km. The two short connections by the conservatory are straight approximations. Leg endpoints overlap by one point. The legacy routing script only rebuilds the green workshop option.
 Gather 2pm (hot chocolate and schnapps). Gun at 3.
 
-The Map tab at `/#map` shows only Harbour Terrace. Older map links open the same course. Public comments are separate from invitations. Authors can remove their own comments in the browser that posted them. Hosts can sign in at /host and moderate comments from the map.
+The Map tab at `/#map` shows only the Church and Glos figure eight. Older map links open the same course. Public comments are separate from invitations. Authors can remove their own comments in the browser that posted them. Hosts can sign in at /host and moderate comments from the map.
 
 ## Local
 
